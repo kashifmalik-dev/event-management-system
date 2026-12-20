@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "Eventra - Event Management & Registration API (Group 8)",
+    "description": "Complete REST API collection for testing Authentication, RBAC, Events CRUD, Search/Filters, Capacity-safe Registrations, Check-In, Dashboards, Admin Approvals, and Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "eventId", "value": "1" },
+    { "key": "registrationId", "value": "1" },
+    { "key": "userId", "value": "4" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "0. Health",
+      "item": [
+        {
+          "name": "API & DB Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Attendee",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Attendee\",\n  \"email\": \"test.attendee@eventra.edu\",\n  \"password\": \"Password@123\",\n  \"role\": \"attendee\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Organizer (Pending Admin Approval)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Organizer\",\n  \"email\": \"new.org@eventra.edu\",\n  \"password\": \"Password@123\",\n  \"role\": \"organizer\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Auto-saves JWT token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('token', res.token);",
+                  "  console.log('JWT saved to collection variable token');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@eventra.edu\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Categories",
+      "item": [
+        {
+          "name": "List Categories with Event Counts",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Events",
+      "item": [
+        {
+          "name": "Browse & Filter Published Events",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/events?search=&category=all&location=&date=",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"],
+              "query": [
+                { "key": "search", "value": "" },
+                { "key": "category", "value": "all" },
+                { "key": "location", "value": "" },
+                { "key": "date", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Details by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "My Events (Organizer/Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/mine"
+          }
+        },
+        {
+          "name": "Create Event (Organizer/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"University Robotics Expo\",\n  \"category_id\": 1,\n  \"description\": \"Annual showcase of student autonomous robotics projects, live demos, and judge reviews.\",\n  \"location\": \"Engineering Hall A\",\n  \"event_date\": \"2027-02-15\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"15:00\",\n  \"capacity\": 100,\n  \"status\": \"draft\"\n}"
+            },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Update Event (Organizer/Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"University Robotics Expo 2027\",\n  \"category_id\": 1,\n  \"description\": \"Updated agenda with keynote speakers, live robot arena, and awards ceremony.\",\n  \"location\": \"Engineering Hall A\",\n  \"event_date\": \"2027-02-15\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"16:00\",\n  \"capacity\": 120,\n  \"status\": \"published\"\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Publish Event (Organizer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{eventId}}/publish"
+          }
+        },
+        {
+          "name": "Cancel Event (Organizer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{eventId}}/cancel"
+          }
+        },
+        {
+          "name": "Delete Event (Organizer/Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Registrations & Check-In",
+      "item": [
+        {
+          "name": "Register for Event (Attendee)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{eventId}}/register"
+          }
+        },
+        {
+          "name": "My Bookings (Attendee)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/registrations/my?filter=all"
+          }
+        },
+        {
+          "name": "Cancel Registration (Attendee/Organizer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/registrations/{{registrationId}}/cancel"
+          }
+        },
+        {
+          "name": "List Event Attendees (Organizer/Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/attendees"
+          }
+        },
+        {
+          "name": "Check In Attendee (Organizer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"checked_in\": true\n}"
+            },
+            "url": "{{baseUrl}}/registrations/{{registrationId}}/check-in"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Dashboards",
+      "item": [
+        {
+          "name": "Attendee Dashboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/attendee" }
+        },
+        {
+          "name": "Organizer Dashboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/organizer" }
+        },
+        {
+          "name": "Admin Dashboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/admin" }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin Management",
+      "item": [
+        {
+          "name": "List All Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/users" }
+        },
+        {
+          "name": "Approve Organizer",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/admin/users/{{userId}}/approve" }
+        },
+        {
+          "name": "Reject Organizer",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/admin/users/{{userId}}/reject" }
+        },
+        {
+          "name": "Block / Activate User",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/{{userId}}/status"
+          }
+        },
+        {
+          "name": "Monitor All Events",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/events" }
+        },
+        {
+          "name": "Platform Activity Feed",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/activity" }
+        }
+      ]
+    },
+    {
+      "name": "7. Notifications",
+      "item": [
+        {
+          "name": "Get My Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        },
+        {
+          "name": "Mark All As Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read-all" }
+        }
+      ]
+    }
+  ]
+}
