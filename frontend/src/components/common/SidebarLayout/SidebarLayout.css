@@ -1,0 +1,13 @@
+/* SidebarLayout component styles */
+.sidebar-drawer {
+  animation: drawer-slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

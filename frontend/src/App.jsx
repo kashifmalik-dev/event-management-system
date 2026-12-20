@@ -1,15 +1,15 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
-import ProtectedRoute from './components/common/ProtectedRoute';
+import ProtectedRoute from './components/common/ProtectedRoute/ProtectedRoute';
 
-import AuthPage from './pages/AuthPage';
-import HomePage from './pages/HomePage';
-import EventDetailsPage from './pages/EventDetailsPage';
-import AttendeeDashboard from './pages/attendee/AttendeeDashboard';
-import OrganizerDashboard from './pages/organizer/OrganizerDashboard';
-import OrganizerEventManage from './pages/organizer/OrganizerEventManage';
-import AdminDashboard from './pages/admin/AdminDashboard';
+import AuthPage from './pages/AuthPage/AuthPage';
+import HomePage from './pages/HomePage/HomePage';
+import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
+import AttendeeDashboard from './pages/attendee/AttendeeDashboard/AttendeeDashboard';
+import OrganizerDashboard from './pages/organizer/OrganizerDashboard/OrganizerDashboard';
+import OrganizerEventManage from './pages/organizer/OrganizerEventManage/OrganizerEventManage';
+import AdminDashboard from './pages/admin/AdminDashboard/AdminDashboard';
 
 export default function App() {
   return (

@@ -1,0 +1,8 @@
+/* ConfirmDialog component styles */
+.confirm-dialog-message {
+  line-height: 1.6;
+}
+
+.confirm-dialog-actions {
+  gap: 0.75rem;
+}

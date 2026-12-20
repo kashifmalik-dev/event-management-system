@@ -1,0 +1,21 @@
+/* EventCard component styles */
+.event-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+}
+
+.event-card-image {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-card:hover .event-card-image {
+  transform: scale(1.055);
+}
+
+.event-card-progress {
+  transition: width 0.5s ease-out;
+}

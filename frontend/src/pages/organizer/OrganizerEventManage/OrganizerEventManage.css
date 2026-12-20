@@ -1,0 +1,8 @@
+/* OrganizerEventManage styles */
+.event-manage-filters {
+  transition: box-shadow 0.2s ease;
+}
+
+.event-manage-filters:focus-within {
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+}

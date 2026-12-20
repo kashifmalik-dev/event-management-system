@@ -1,0 +1,8 @@
+/* EventFormModal component styles */
+.event-form-cover-option {
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.event-form-cover-option:hover {
+  transform: scale(1.03);
+}

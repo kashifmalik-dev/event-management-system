@@ -1,0 +1,9 @@
+/* EventDetailsPage styles */
+.event-details-hero-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.event-details-register-panel {
+  transition: box-shadow 0.2s ease;
+}

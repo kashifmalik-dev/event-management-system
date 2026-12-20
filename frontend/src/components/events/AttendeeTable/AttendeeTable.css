@@ -1,0 +1,9 @@
+/* AttendeeTable component styles */
+.attendee-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.attendee-table tbody tr {
+  transition: background-color 0.15s ease;
+}

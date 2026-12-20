@@ -1,0 +1,8 @@
+/* EmptyState component styles */
+.empty-state-container {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.empty-state-container:hover {
+  border-color: rgba(148, 163, 184, 0.7);
+}

@@ -1,0 +1,13 @@
+/* HomePage styles */
+.home-hero-image {
+  background-size: cover;
+  background-position: center;
+}
+
+.home-category-strip {
+  scrollbar-width: none;
+}
+
+.home-category-strip::-webkit-scrollbar {
+  display: none;
+}

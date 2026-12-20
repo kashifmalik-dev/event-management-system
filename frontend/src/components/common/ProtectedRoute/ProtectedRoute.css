@@ -1,0 +1,4 @@
+/* ProtectedRoute component styles */
+.protected-route-guard {
+  min-height: 100vh;
+}

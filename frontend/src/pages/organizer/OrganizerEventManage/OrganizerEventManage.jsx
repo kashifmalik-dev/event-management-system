@@ -1,0 +1,195 @@
+import { useState, useEffect, useCallback } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft, Search, Users, CheckCircle2, XCircle, Armchair } from 'lucide-react';
+import Navbar from '../../../components/common/Navbar/Navbar';
+import StatCard from '../../../components/common/StatCard/StatCard';
+import StatusBadge from '../../../components/common/StatusBadge/StatusBadge';
+import AttendeeTable from '../../../components/events/AttendeeTable/AttendeeTable';
+import ConfirmDialog from '../../../components/common/ConfirmDialog/ConfirmDialog';
+import LoadingSpinner from '../../../components/common/LoadingSpinner/LoadingSpinner';
+import api from '../../../api/client';
+import { useAuth } from '../../../context/AuthContext';
+import { useToast } from '../../../context/ToastContext';
+import { formatDate, formatTime } from '../../../utils/formatters';
+import './OrganizerEventManage.css';
+
+export default function OrganizerEventManage() {
+  const { id } = useParams();
+  const { user } = useAuth();
+  const toast = useToast();
+
+  const [event, setEvent] = useState(null);
+  const [stats, setStats] = useState({});
+  const [attendees, setAttendees] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState(null);
+  const [cancelTarget, setCancelTarget] = useState(null);
+
+  const [filters, setFilters] = useState({
+    search: '',
+    status: 'all',
+    checkedIn: 'all',
+  });
+
+  const loadAttendees = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = {};
+      if (filters.search.trim()) params.search = filters.search.trim();
+      if (filters.status !== 'all') params.status = filters.status;
+      if (filters.checkedIn !== 'all') params.checkedIn = filters.checkedIn;
+
+      const { data } = await api.get(`/events/${id}/attendees`, { params });
+      setEvent(data.event);
+      setStats(data.stats);
+      setAttendees(data.attendees);
+    } catch (err) {
+      toast.error(err.userMessage || 'Unable to load attendees.');
+    } finally {
+      setLoading(false);
+    }
+  }, [id, filters, toast]);
+
+  useEffect(() => {
+    const t = setTimeout(loadAttendees, 180);
+    return () => clearTimeout(t);
+  }, [loadAttendees]);
+
+  const handleToggleCheckIn = async (registrationId, checked_in) => {
+    setBusyId(registrationId);
+    try {
+      const { data } = await api.patch(`/registrations/${registrationId}/check-in`, { checked_in });
+      toast.success(data.message);
+      await loadAttendees();
+    } catch (err) {
+      toast.error(err.userMessage || 'Failed to update check-in status.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleCancelRegistration = async () => {
+    if (!cancelTarget) return;
+    setBusyId(cancelTarget.registration_id);
+    try {
+      const { data } = await api.patch(`/registrations/${cancelTarget.registration_id}/cancel`);
+      toast.success(data.message);
+      setCancelTarget(null);
+      await loadAttendees();
+    } catch (err) {
+      toast.error(err.userMessage || 'Failed to cancel registration.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const backPath = user?.role === 'admin' ? '/admin' : '/organizer';
+  const checkInPct =
+    stats.confirmed_count > 0 ? Math.round((stats.checked_in_count / stats.confirmed_count) * 100) : 0;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+      <Navbar />
+
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div>
+          <Link
+            to={backPath}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 mb-3 transition"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Dashboard
+          </Link>
+          {event && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900">
+                    {event.title}
+                  </h1>
+                  <StatusBadge status={event.status} />
+                </div>
+                <p className="text-sm text-slate-500 mt-1">
+                  {formatDate(event.event_date)} · {formatTime(event.start_time)} – {formatTime(event.end_time)} · {event.location}
+                </p>
+              </div>
+              <Link
+                to={`/events/${event.id}`}
+                className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-800 transition self-start"
+              >
+                Public Event Page
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {/* KPI Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard label="Confirmed" value={stats.confirmed_count || 0} icon={Users} accent="indigo" />
+          <StatCard
+            label="Checked In"
+            value={stats.checked_in_count || 0}
+            subtitle={`${checkInPct}% of confirmed`}
+            icon={CheckCircle2}
+            accent="emerald"
+          />
+          <StatCard label="Seats Left" value={stats.available_seats ?? '—'} subtitle={`Capacity ${stats.capacity || 0}`} icon={Armchair} accent="amber" />
+          <StatCard label="Cancelled" value={stats.cancelled_count || 0} icon={XCircle} accent="rose" />
+        </div>
+
+        {/* Filters */}
+        <div className="event-manage-filters rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="relative">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={filters.search}
+              onChange={(e) => setFilters((p) => ({ ...p, search: e.target.value }))}
+              placeholder="Search attendee name or email..."
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            />
+          </div>
+          <select
+            value={filters.status}
+            onChange={(e) => setFilters((p) => ({ ...p, status: e.target.value }))}
+            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+          >
+            <option value="all">All Statuses</option>
+            <option value="confirmed">Confirmed Only</option>
+            <option value="cancelled">Cancelled Only</option>
+          </select>
+          <select
+            value={filters.checkedIn}
+            onChange={(e) => setFilters((p) => ({ ...p, checkedIn: e.target.value }))}
+            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+          >
+            <option value="all">All Check-In States</option>
+            <option value="true">Checked In</option>
+            <option value="false">Not Checked In</option>
+          </select>
+        </div>
+
+        {loading ? (
+          <LoadingSpinner label="Loading attendee list..." />
+        ) : (
+          <AttendeeTable
+            attendees={attendees}
+            busyId={busyId}
+            eventCancelled={event?.status === 'cancelled'}
+            onToggleCheckIn={handleToggleCheckIn}
+            onCancelRegistration={(row) => setCancelTarget(row)}
+          />
+        )}
+      </main>
+
+      <ConfirmDialog
+        isOpen={Boolean(cancelTarget)}
+        onClose={() => setCancelTarget(null)}
+        onConfirm={handleCancelRegistration}
+        title="Cancel Attendee Registration?"
+        message={`Cancel ${cancelTarget?.attendee_name}'s booking? They will receive a notification and their seat will reopen.`}
+        confirmText="Yes, Cancel"
+        loading={busyId === cancelTarget?.registration_id}
+      />
+    </div>
+  );
+}

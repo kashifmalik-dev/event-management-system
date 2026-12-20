@@ -1,0 +1,10 @@
+/* LoadingSpinner component styles */
+.loading-spinner-ring {
+  animation: eventra-spin 0.8s linear infinite;
+}
+
+@keyframes eventra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
