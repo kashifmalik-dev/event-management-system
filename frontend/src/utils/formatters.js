@@ -52,6 +52,11 @@ export const toTimeInputValue = (value) => {
   return String(value).slice(0, 5);
 };
 
+export const formatTicketId = (registrationId) => {
+  if (!registrationId) return '—';
+  return `EVT-${String(registrationId).padStart(5, '0')}`;
+};
+
 export const GALLERY_IMAGES = [
   { label: 'Technology', url: '/images/event-technology.jpg' },
   { label: 'Music & Qawali', url: '/images/event-music.jpg' },

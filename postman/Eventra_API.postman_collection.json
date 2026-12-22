@@ -182,6 +182,18 @@
           }
         },
         {
+          "name": "Upgrade Event Seats / Capacity (Organizer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacity\": 150\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/capacity"
+          }
+        },
+        {
           "name": "Delete Event (Organizer/Admin)",
           "request": {
             "method": "DELETE",
@@ -219,6 +231,18 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/events/{{eventId}}/attendees"
+          }
+        },
+        {
+          "name": "Check In Attendee by Ticket ID (Organizer/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"EVT-00001\",\n  \"event_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/registrations/check-in-by-ticket"
           }
         },
         {

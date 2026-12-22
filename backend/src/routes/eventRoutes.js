@@ -9,6 +9,7 @@ import {
   publishEvent,
   cancelEvent,
   deleteEvent,
+  updateEventCapacity,
 } from '../controllers/eventController.js';
 import { registerForEvent, getEventAttendees } from '../controllers/registrationController.js';
 import { authenticate, optionalAuth, authorize } from '../middleware/auth.js';
@@ -48,6 +49,13 @@ router.post('/', authenticate, authorize('organizer', 'admin'), eventValidation,
 router.put('/:id', authenticate, authorize('organizer', 'admin'), eventValidation, updateEvent);
 router.patch('/:id/publish', authenticate, authorize('organizer', 'admin'), publishEvent);
 router.patch('/:id/cancel', authenticate, authorize('organizer', 'admin'), cancelEvent);
+router.patch(
+  '/:id/capacity',
+  authenticate,
+  authorize('organizer', 'admin'),
+  [body('capacity').isInt({ min: 1 }).withMessage('Seat capacity must be a positive whole number.'), validate],
+  updateEventCapacity
+);
 router.delete('/:id', authenticate, authorize('organizer', 'admin'), deleteEvent);
 
 // Event registration & attendees endpoints

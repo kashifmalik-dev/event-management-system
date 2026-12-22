@@ -1,6 +1,6 @@
 import { CheckCircle2, RotateCcw, Ban } from 'lucide-react';
 import StatusBadge from '../../common/StatusBadge/StatusBadge';
-import { formatDateTime } from '../../../utils/formatters';
+import { formatDateTime, formatTicketId } from '../../../utils/formatters';
 import './AttendeeTable.css';
 
 export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegistration, busyId, eventCancelled }) {
@@ -19,6 +19,7 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <th className="py-3.5 px-5">Attendee</th>
+              <th className="py-3.5 px-4">Ticket ID</th>
               <th className="py-3.5 px-4">Registered On</th>
               <th className="py-3.5 px-4">Status</th>
               <th className="py-3.5 px-4">Check-In</th>
@@ -42,6 +43,11 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
                         <p className="text-xs text-slate-500">{row.attendee_email}</p>
                       </div>
                     </div>
+                  </td>
+                  <td className="py-3.5 px-4">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-800 tracking-wide">
+                      {row.ticket_id || formatTicketId(row.registration_id)}
+                    </span>
                   </td>
                   <td className="py-3.5 px-4 text-slate-600 text-xs whitespace-nowrap">
                     {formatDateTime(row.registration_date)}

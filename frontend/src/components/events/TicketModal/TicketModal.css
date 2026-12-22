@@ -1,0 +1,37 @@
+/* TicketModal styles — sleek event pass aesthetic */
+.ticket-pass-shell {
+  background: linear-gradient(160deg, #0b1120 0%, #162038 100%);
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-perforation {
+  position: relative;
+  border-top: 2px dashed rgba(148, 163, 184, 0.35);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.ticket-perforation::before {
+  left: -34px;
+}
+
+.ticket-perforation::after {
+  right: -34px;
+}
+
+.ticket-id-box {
+  letter-spacing: 0.14em;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}

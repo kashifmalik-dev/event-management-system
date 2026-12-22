@@ -17,12 +17,15 @@ import StatusBadge from '../../../components/common/StatusBadge/StatusBadge';
 import LoadingSpinner from '../../../components/common/LoadingSpinner/LoadingSpinner';
 import EmptyState from '../../../components/common/EmptyState/EmptyState';
 import ConfirmDialog from '../../../components/common/ConfirmDialog/ConfirmDialog';
+import TicketModal from '../../../components/events/TicketModal/TicketModal';
 import api from '../../../api/client';
+import { useAuth } from '../../../context/AuthContext';
 import { useToast } from '../../../context/ToastContext';
-import { formatDate, formatTime } from '../../../utils/formatters';
+import { formatDate, formatTime, formatTicketId } from '../../../utils/formatters';
 import './AttendeeDashboard.css';
 
 export default function AttendeeDashboard() {
+  const { user } = useAuth();
   const toast = useToast();
   const [activeTab, setActiveTab] = useState('overview');
   const [dashboard, setDashboard] = useState(null);
@@ -30,6 +33,7 @@ export default function AttendeeDashboard() {
   const [loading, setLoading] = useState(true);
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -72,7 +76,7 @@ export default function AttendeeDashboard() {
     { key: 'overview', label: 'Overview', icon: LayoutDashboard },
     {
       key: 'upcoming',
-      label: 'Upcoming Bookings',
+      label: 'Upcoming Tickets',
       icon: CalendarCheck,
       badge: dashboard?.stats?.upcoming_count || 0,
     },
@@ -118,8 +122,9 @@ export default function AttendeeDashboard() {
                   <StatusBadge status="cancelled" label="Event Cancelled" />
                 )}
               </div>
-              <span className="text-xs font-medium text-slate-400">
-                Ticket #{item.registration_id}
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 font-mono text-xs font-bold text-amber-800">
+                <Ticket className="h-3 w-3" />
+                {item.ticket_id || formatTicketId(item.registration_id)}
               </span>
             </div>
 
@@ -144,7 +149,16 @@ export default function AttendeeDashboard() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
             <span className="text-xs text-slate-500">Organized by {item.organizer_name}</span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {item.registration_status === 'confirmed' && (
+                <button
+                  onClick={() => setSelectedTicket(item)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B1120] hover:bg-slate-800 text-white text-xs font-semibold transition"
+                >
+                  <Ticket className="h-3.5 w-3.5 text-amber-400" />
+                  View Ticket
+                </button>
+              )}
               <Link
                 to={`/events/${item.event_id}`}
                 className="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
@@ -267,6 +281,13 @@ export default function AttendeeDashboard() {
         message={`Are you sure you want to cancel your registration for "${cancelTarget?.title}"?`}
         confirmText="Yes, Cancel"
         loading={cancelling}
+      />
+
+      <TicketModal
+        isOpen={Boolean(selectedTicket)}
+        onClose={() => setSelectedTicket(null)}
+        ticket={selectedTicket}
+        attendeeName={user?.name}
       />
     </SidebarLayout>
   );

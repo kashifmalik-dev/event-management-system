@@ -14,6 +14,7 @@ import {
   BarChart3,
   Clock,
   MapPin,
+  Ticket,
 } from 'lucide-react';
 import SidebarLayout from '../../../components/common/SidebarLayout/SidebarLayout';
 import StatCard from '../../../components/common/StatCard/StatCard';
@@ -22,6 +23,7 @@ import LoadingSpinner from '../../../components/common/LoadingSpinner/LoadingSpi
 import EmptyState from '../../../components/common/EmptyState/EmptyState';
 import ConfirmDialog from '../../../components/common/ConfirmDialog/ConfirmDialog';
 import EventFormModal from '../../../components/events/EventFormModal/EventFormModal';
+import TicketCheckInDesk from '../../../components/events/TicketCheckInDesk/TicketCheckInDesk';
 import api from '../../../api/client';
 import { useToast } from '../../../context/ToastContext';
 import { formatDate, formatTime, formatDateTime } from '../../../utils/formatters';
@@ -130,6 +132,7 @@ export default function OrganizerDashboard() {
 
   const navItems = [
     { key: 'overview', label: 'Overview & Stats', icon: LayoutDashboard },
+    { key: 'checkin', label: 'Check-In Desk', icon: Ticket },
     { key: 'events', label: 'My Events', icon: CalendarDays, badge: stats.total_events || 0 },
     { key: 'registrations', label: 'Recent Registrations', icon: Users },
   ];
@@ -139,6 +142,8 @@ export default function OrganizerDashboard() {
       title={
         activeTab === 'overview'
           ? 'Organizer Dashboard'
+          : activeTab === 'checkin'
+          ? 'Ticket Check-In Desk'
           : activeTab === 'events'
           ? 'Manage My Events'
           : 'Recent Registrations'
@@ -274,6 +279,43 @@ export default function OrganizerDashboard() {
                 )}
               </div>
             </>
+          )}
+
+          {/* TICKET ID CHECK-IN DESK */}
+          {activeTab === 'checkin' && (
+            <div className="space-y-6">
+              <TicketCheckInDesk
+                events={events}
+                onCheckedIn={loadData}
+                onSeatsUpdated={loadData}
+              />
+              <div className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
+                <h3 className="text-sm font-bold text-slate-900 mb-3">
+                  Jump to an Event’s Full Attendee List
+                </h3>
+                {events.length === 0 ? (
+                  <p className="text-xs text-slate-500">Create an event first to manage attendees.</p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {events.map((ev) => (
+                      <Link
+                        key={ev.id}
+                        to={`/organizer/events/${ev.id}/attendees`}
+                        className="p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition flex flex-col gap-1"
+                      >
+                        <span className="text-sm font-bold text-slate-900 truncate">{ev.title}</span>
+                        <span className="text-xs text-slate-500">
+                          {ev.registered_count}/{ev.capacity} registered ·{' '}
+                          <span className="text-emerald-700 font-semibold">
+                            {ev.checked_in_count} checked in
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           )}
 
           {/* MY EVENTS CRUD */}

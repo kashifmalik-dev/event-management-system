@@ -10,15 +10,17 @@ import {
   UserCheck,
   ShieldCheck,
   AlertTriangle,
+  Ticket,
 } from 'lucide-react';
 import Navbar from '../../components/common/Navbar/Navbar';
 import StatusBadge from '../../components/common/StatusBadge/StatusBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
 import ConfirmDialog from '../../components/common/ConfirmDialog/ConfirmDialog';
+import TicketModal from '../../components/events/TicketModal/TicketModal';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { formatDate, formatTime, formatDateTime } from '../../utils/formatters';
+import { formatDate, formatTime, formatDateTime, formatTicketId } from '../../utils/formatters';
 import './EventDetailsPage.css';
 
 export default function EventDetailsPage() {
@@ -32,6 +34,7 @@ export default function EventDetailsPage() {
   const [error, setError] = useState('');
   const [actionBusy, setActionBusy] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
+  const [ticketOpen, setTicketOpen] = useState(false);
 
   const loadEvent = useCallback(async () => {
     setLoading(true);
@@ -245,11 +248,17 @@ export default function EventDetailsPage() {
               </div>
             ) : isConfirmed ? (
               <div className="space-y-3 pt-2">
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-1">
+                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
                   <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
                     <CheckCircle2 className="h-4 w-4" />
                     Registration Confirmed
                   </div>
+                  <p className="text-xs text-emerald-800 font-semibold">
+                    Ticket ID:{' '}
+                    <span className="font-mono bg-white px-2 py-0.5 rounded border border-emerald-200">
+                      {event.my_ticket_id || formatTicketId(event.my_registration_id)}
+                    </span>
+                  </p>
                   <p className="text-xs text-emerald-700">
                     Booked on {formatDateTime(event.my_registration_date)}
                   </p>
@@ -259,6 +268,14 @@ export default function EventDetailsPage() {
                     </p>
                   )}
                 </div>
+
+                <button
+                  onClick={() => setTicketOpen(true)}
+                  className="w-full py-2.5 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition"
+                >
+                  <Ticket className="h-4 w-4 text-amber-400" />
+                  View Ticket Pass
+                </button>
 
                 {event.status !== 'cancelled' && (
                   <button
@@ -309,6 +326,20 @@ export default function EventDetailsPage() {
         message={`Are you sure you want to cancel your registration for "${event.title}"? Your seat will be released immediately.`}
         confirmText="Yes, Cancel Booking"
         loading={actionBusy}
+      />
+
+      <TicketModal
+        isOpen={ticketOpen}
+        onClose={() => setTicketOpen(false)}
+        ticket={{
+          ...event,
+          registration_id: event.my_registration_id,
+          ticket_id: event.my_ticket_id || formatTicketId(event.my_registration_id),
+          registration_status: event.my_registration_status,
+          checked_in: event.my_checked_in,
+          check_in_time: event.my_check_in_time,
+        }}
+        attendeeName={user?.name}
       />
     </div>
   );

@@ -5,6 +5,7 @@ import Navbar from '../../../components/common/Navbar/Navbar';
 import StatCard from '../../../components/common/StatCard/StatCard';
 import StatusBadge from '../../../components/common/StatusBadge/StatusBadge';
 import AttendeeTable from '../../../components/events/AttendeeTable/AttendeeTable';
+import TicketCheckInDesk from '../../../components/events/TicketCheckInDesk/TicketCheckInDesk';
 import ConfirmDialog from '../../../components/common/ConfirmDialog/ConfirmDialog';
 import LoadingSpinner from '../../../components/common/LoadingSpinner/LoadingSpinner';
 import api from '../../../api/client';
@@ -135,6 +136,16 @@ export default function OrganizerEventManage() {
           <StatCard label="Seats Left" value={stats.available_seats ?? '—'} subtitle={`Capacity ${stats.capacity || 0}`} icon={Armchair} accent="amber" />
           <StatCard label="Cancelled" value={stats.cancelled_count || 0} icon={XCircle} accent="rose" />
         </div>
+
+        {/* Ticket ID Verification & Inline Seat Capacity Upgrade */}
+        {event && event.status !== 'cancelled' && (
+          <TicketCheckInDesk
+            lockedEventId={event.id}
+            selectedEvent={event}
+            onCheckedIn={loadAttendees}
+            onSeatsUpdated={loadAttendees}
+          />
+        )}
 
         {/* Filters */}
         <div className="event-manage-filters rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">

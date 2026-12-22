@@ -1,5 +1,6 @@
 import { query, withTransaction } from '../config/db.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { formatTicketId } from '../utils/ticket.js';
 
 const CATEGORY_DEFAULT_IMAGES = {
   technology: '/images/event-technology.jpg',
@@ -213,7 +214,10 @@ export const getEventById = async (req, res, next) => {
 
     res.json({
       success: true,
-      event,
+      event: {
+        ...event,
+        my_ticket_id: formatTicketId(event.my_registration_id),
+      },
     });
   } catch (err) {
     next(err);
@@ -512,6 +516,72 @@ export const deleteEvent = async (req, res, next) => {
     res.json({
       success: true,
       message: 'Event deleted successfully.',
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const updateEventCapacity = async (req, res, next) => {
+  try {
+    const eventId = Number(req.params.id);
+    if (!Number.isInteger(eventId) || eventId <= 0) {
+      throw new AppError('Invalid event ID.', 400);
+    }
+
+    const newCapacity = Number(req.body.capacity);
+    if (!Number.isInteger(newCapacity) || newCapacity < 1) {
+      throw new AppError('Seat capacity must be a positive whole number.', 400);
+    }
+
+    const updated = await withTransaction(async (client) => {
+      const existingRes = await client.query('SELECT * FROM events WHERE id = $1 FOR UPDATE', [eventId]);
+      if (existingRes.rows.length === 0) {
+        throw new AppError('Event not found.', 404);
+      }
+
+      const existing = existingRes.rows[0];
+      if (req.user.role !== 'admin' && existing.organizer_id !== req.user.id) {
+        throw new AppError('You do not have permission to update seats for this event.', 403);
+      }
+
+      const regRes = await client.query(
+        `SELECT COUNT(*)::int AS confirmed_count
+         FROM registrations
+         WHERE event_id = $1 AND status = 'confirmed'`,
+        [eventId]
+      );
+      const confirmedCount = regRes.rows[0].confirmed_count;
+
+      if (newCapacity < confirmedCount) {
+        throw new AppError(
+          `Cannot reduce seats below ${confirmedCount} confirmed registration(s).`,
+          400
+        );
+      }
+
+      const { rows } = await client.query(
+        `UPDATE events
+         SET capacity = $1, updated_at = CURRENT_TIMESTAMP
+         WHERE id = $2
+         RETURNING *`,
+        [newCapacity, eventId]
+      );
+
+      return {
+        event: {
+          ...rows[0],
+          registered_count: confirmedCount,
+          available_seats: Math.max(newCapacity - confirmedCount, 0),
+        },
+        previousCapacity: existing.capacity,
+      };
+    });
+
+    res.json({
+      success: true,
+      message: `Seat capacity updated from ${updated.previousCapacity} to ${updated.event.capacity}.`,
+      event: updated.event,
     });
   } catch (err) {
     next(err);
