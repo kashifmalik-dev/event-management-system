@@ -200,16 +200,16 @@ export default function OrganizerDashboard() {
               <div className="surface-card p-6">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-[#1C1B18]">
+                    <h2 className="font-display text-lg font-bold text-[#132A24]">
                       Registration & Check-In Progress
                     </h2>
-                    <p className="text-xs text-[#8C877E] mt-0.5">
+                    <p className="text-xs text-[#6D827B] mt-0.5">
                       Live seat bookings and attendance per event
                     </p>
                   </div>
                   <button
                     onClick={() => setActiveTab('events')}
-                    className="text-xs font-semibold text-[#B84A32] hover:text-[#9C3B26]"
+                    className="text-xs font-semibold text-[#145A4A] hover:text-[#0E4639]"
                   >
                     Manage All →
                   </button>
@@ -231,22 +231,22 @@ export default function OrganizerDashboard() {
                       const pct = ev.capacity > 0 ? Math.min(Math.round((ev.registered_count / ev.capacity) * 100), 100) : 0;
                       const checkPct = ev.capacity > 0 ? Math.min(Math.round((ev.checked_in_count / ev.capacity) * 100), 100) : 0;
                       return (
-                        <div key={ev.id} className="p-4 rounded-xl bg-[#F9F8F6] border border-[#E6E2DC]">
+                        <div key={ev.id} className="p-4 rounded-xl bg-[#F5F7F5] border border-[#D7E0D8]">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <Link
                                 to={`/organizer/events/${ev.id}/attendees`}
-                                className="font-semibold text-sm text-[#1C1B18] hover:text-[#B84A32] transition-colors"
+                                className="font-semibold text-sm text-[#132A24] hover:text-[#145A4A] transition-colors"
                               >
                                 {ev.title}
                               </Link>
                               <StatusBadge status={ev.status} />
                             </div>
                             <div className="flex items-center gap-4 text-xs font-semibold tabular-nums">
-                              <span className="text-[#5C5852]">
+                              <span className="text-[#4A635C]">
                                 {ev.registered_count} / {ev.capacity} registered ({pct}%)
                               </span>
-                              <span className="text-[#1F6E52]">
+                              <span className="text-[#145A4A]">
                                 {ev.checked_in_count} checked in
                               </span>
                             </div>
@@ -258,12 +258,12 @@ export default function OrganizerDashboard() {
                         </div>
                       );
                     })}
-                    <div className="flex items-center gap-5 text-xs text-[#5C5852] pt-1">
+                    <div className="flex items-center gap-5 text-xs text-[#4A635C] pt-1">
                       <span className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#E2A391]" /> Registered
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#C26D3A]" /> Registered
                       </span>
                       <span className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#1F6E52]" /> Checked In
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#145A4A]" /> Checked In
                       </span>
                     </div>
                   </div>
@@ -281,23 +281,23 @@ export default function OrganizerDashboard() {
                 onSeatsUpdated={loadData}
               />
               <div className="surface-card p-5">
-                <h3 className="font-display text-sm font-bold text-[#1C1B18] mb-3.5">
+                <h3 className="font-display text-sm font-bold text-[#132A24] mb-3.5">
                   Open an Event’s Full Attendee List
                 </h3>
                 {events.length === 0 ? (
-                  <p className="text-sm text-[#8C877E]">Create an event first to manage attendees.</p>
+                  <p className="text-sm text-[#6D827B]">Create an event first to manage attendees.</p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {events.map((ev) => (
                       <Link
                         key={ev.id}
                         to={`/organizer/events/${ev.id}/attendees`}
-                        className="p-4 rounded-xl border border-[#E6E2DC] bg-[#F9F8F6] hover:border-[#B84A32] hover:bg-[#FBF1EE]/50 transition flex flex-col gap-1"
+                        className="p-4 rounded-xl border border-[#D7E0D8] bg-[#F5F7F5] hover:border-[#145A4A] hover:bg-[#E7F3EF]/50 transition flex flex-col gap-1"
                       >
-                        <span className="text-sm font-bold text-[#1C1B18] truncate">{ev.title}</span>
-                        <span className="text-xs text-[#5C5852] tabular-nums">
+                        <span className="text-sm font-bold text-[#132A24] truncate">{ev.title}</span>
+                        <span className="text-xs text-[#4A635C] tabular-nums">
                           {ev.registered_count}/{ev.capacity} registered ·{' '}
-                          <span className="text-[#1F6E52] font-semibold">
+                          <span className="text-[#145A4A] font-semibold">
                             {ev.checked_in_count} checked in
                           </span>
                         </span>
@@ -333,7 +333,7 @@ export default function OrganizerDashboard() {
                 <div className="space-y-4">
                   {events.map((ev) => (
                     <div key={ev.id} className="organizer-event-card">
-                      <div className="md:w-52 h-40 md:h-auto bg-[#1C1B18] relative shrink-0">
+                      <div className="md:w-52 h-40 md:h-auto bg-[#132A24] relative shrink-0">
                         <img
                           src={ev.image_url || '/images/event-technology.jpg'}
                           alt={ev.title}
@@ -342,7 +342,7 @@ export default function OrganizerDashboard() {
                           }}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#1C1B18]/75 backdrop-blur-sm text-white text-[11px] font-medium">
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#132A24]/75 backdrop-blur-sm text-white text-[11px] font-medium">
                           {ev.category_name}
                         </span>
                       </div>
@@ -352,24 +352,24 @@ export default function OrganizerDashboard() {
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <StatusBadge status={ev.status} />
                             <div className="flex items-center gap-3 text-xs font-semibold tabular-nums">
-                              <span className="text-[#5C5852]">{ev.registered_count}/{ev.capacity} registered</span>
-                              <span className="text-[#1F6E52]">{ev.checked_in_count} checked in</span>
+                              <span className="text-[#4A635C]">{ev.registered_count}/{ev.capacity} registered</span>
+                              <span className="text-[#145A4A]">{ev.checked_in_count} checked in</span>
                             </div>
                           </div>
-                          <h3 className="font-display text-lg font-bold text-[#1C1B18]">{ev.title}</h3>
-                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#5C5852] font-medium">
+                          <h3 className="font-display text-lg font-bold text-[#132A24]">{ev.title}</h3>
+                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#4A635C] font-medium">
                             <span className="flex items-center gap-1.5">
-                              <Clock className="h-3.5 w-3.5 text-[#B84A32]" />
+                              <Clock className="h-3.5 w-3.5 text-[#145A4A]" />
                               {formatDate(ev.event_date)} · {formatTime(ev.start_time)} – {formatTime(ev.end_time)}
                             </span>
                             <span className="flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-[#B84A32]" />
+                              <MapPin className="h-3.5 w-3.5 text-[#145A4A]" />
                               {ev.location}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F2EFEA]">
+                        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E9EFEA]">
                           <Link
                             to={`/organizer/events/${ev.id}/attendees`}
                             className="btn-primary px-3 py-1.5 text-xs rounded-lg"
@@ -387,7 +387,7 @@ export default function OrganizerDashboard() {
                           {ev.status === 'draft' && (
                             <button
                               onClick={() => handlePublish(ev)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F6E52] hover:bg-[#195942] text-white text-xs font-semibold transition"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#145A4A] hover:bg-[#0E4639] text-white text-xs font-semibold transition"
                             >
                               <Send className="h-3.5 w-3.5" />
                               Publish
@@ -421,32 +421,32 @@ export default function OrganizerDashboard() {
           {/* RECENT REGISTRATIONS */}
           {activeTab === 'registrations' && (
             <div className="surface-card overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#E6E2DC]">
-                <h2 className="font-display text-base font-bold text-[#1C1B18]">
+              <div className="px-6 py-4 border-b border-[#D7E0D8]">
+                <h2 className="font-display text-base font-bold text-[#132A24]">
                   Latest Attendee Activity
                 </h2>
               </div>
               {recentRegs.length === 0 ? (
-                <p className="text-sm text-[#8C877E] text-center py-12">No registrations yet.</p>
+                <p className="text-sm text-[#6D827B] text-center py-12">No registrations yet.</p>
               ) : (
-                <div className="divide-y divide-[#F2EFEA]">
+                <div className="divide-y divide-[#E9EFEA]">
                   {recentRegs.map((r) => (
                     <div
                       key={r.registration_id}
-                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FBFBF9] transition-colors"
+                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F9FBF9] transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#1C1B18]">
+                        <p className="text-sm font-semibold text-[#132A24]">
                           {r.attendee_name}{' '}
-                          <span className="font-normal text-[#5C5852]">registered for</span>{' '}
+                          <span className="font-normal text-[#4A635C]">registered for</span>{' '}
                           <Link
                             to={`/organizer/events/${r.event_id}/attendees`}
-                            className="text-[#B84A32] hover:underline"
+                            className="text-[#145A4A] hover:underline"
                           >
                             {r.event_title}
                           </Link>
                         </p>
-                        <p className="text-xs text-[#8C877E] mt-0.5 tabular-nums">
+                        <p className="text-xs text-[#6D827B] mt-0.5 tabular-nums">
                           {r.attendee_email} · {formatDateTime(r.registration_date)}
                         </p>
                       </div>

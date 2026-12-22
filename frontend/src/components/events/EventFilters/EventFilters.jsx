@@ -8,7 +8,7 @@ export default function EventFilters({ filters, categories, onChange, onReset })
     <div className="event-filters">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
         <div className="md:col-span-4 relative">
-          <Search className="h-4 w-4 text-[#8C877E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-[#6D827B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={filters.search}
@@ -34,7 +34,7 @@ export default function EventFilters({ filters, categories, onChange, onReset })
         </div>
 
         <div className="md:col-span-2 relative">
-          <Calendar className="h-4 w-4 text-[#8C877E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Calendar className="h-4 w-4 text-[#6D827B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="date"
             value={filters.date}
@@ -44,7 +44,7 @@ export default function EventFilters({ filters, categories, onChange, onReset })
         </div>
 
         <div className="md:col-span-2 relative">
-          <MapPin className="h-4 w-4 text-[#8C877E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <MapPin className="h-4 w-4 text-[#6D827B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={filters.location}

@@ -96,7 +96,7 @@ export default function AttendeeDashboard() {
 
     return (
       <div key={item.registration_id} className="booking-card">
-        <div className="sm:w-48 h-40 sm:h-auto shrink-0 bg-[#1C1B18] relative overflow-hidden">
+        <div className="sm:w-48 h-40 sm:h-auto shrink-0 bg-[#132A24] relative overflow-hidden">
           <img
             src={item.image_url || '/images/event-technology.jpg'}
             alt={item.title}
@@ -105,7 +105,7 @@ export default function AttendeeDashboard() {
             }}
             className="w-full h-full object-cover"
           />
-          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#1C1B18]/75 backdrop-blur-sm text-white text-[11px] font-medium">
+          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#132A24]/75 backdrop-blur-sm text-white text-[11px] font-medium">
             {item.category_name}
           </span>
         </div>
@@ -128,25 +128,25 @@ export default function AttendeeDashboard() {
 
             <Link
               to={`/events/${item.event_id}`}
-              className="font-display text-lg font-bold text-[#1C1B18] hover:text-[#B84A32] transition-colors"
+              className="font-display text-lg font-bold text-[#132A24] hover:text-[#145A4A] transition-colors"
             >
               {item.title}
             </Link>
 
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#5C5852] font-medium">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#4A635C] font-medium">
               <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#B84A32]" />
+                <Clock className="h-3.5 w-3.5 text-[#145A4A]" />
                 {formatDate(item.event_date)} · {formatTime(item.start_time)}
               </span>
               <span className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#B84A32]" />
+                <MapPin className="h-3.5 w-3.5 text-[#145A4A]" />
                 {item.location}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F2EFEA]">
-            <span className="text-xs text-[#8C877E]">Organized by {item.organizer_name}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E9EFEA]">
+            <span className="text-xs text-[#6D827B]">Organized by {item.organizer_name}</span>
             <div className="flex flex-wrap items-center gap-2">
               {item.registration_status === 'confirmed' && (
                 <button
@@ -238,10 +238,10 @@ export default function AttendeeDashboard() {
 
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-lg font-bold text-[#1C1B18]">
+              <h2 className="font-display text-lg font-bold text-[#132A24]">
                 {activeTab === 'overview' ? 'All Your Bookings' : tabTitles[activeTab]}
               </h2>
-              <span className="text-xs font-medium text-[#8C877E] tabular-nums">
+              <span className="text-xs font-medium text-[#6D827B] tabular-nums">
                 {bookings.length} record{bookings.length === 1 ? '' : 's'}
               </span>
             </div>

@@ -3,14 +3,14 @@
   background-color: rgba(249, 248, 246, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #E6E2DC;
+  border-bottom: 1px solid #D7E0D8;
 }
 
 .navbar-brand-mark {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background-color: #B84A32;
+  background-color: #145A4A;
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -20,7 +20,7 @@
 
 .navbar-brand:hover .navbar-brand-mark {
   transform: scale(1.04);
-  background-color: #9C3B26;
+  background-color: #0E4639;
 }
 
 .navbar-link {
@@ -28,26 +28,26 @@
   border-radius: 9px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #5C5852;
+  color: #4A635C;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navbar-link:hover {
-  color: #1C1B18;
-  background-color: #F2EFEA;
+  color: #132A24;
+  background-color: #E9EFEA;
 }
 
 .navbar-link--active {
-  color: #1C1B18;
-  background-color: #F2EFEA;
+  color: #132A24;
+  background-color: #E9EFEA;
   font-weight: 600;
 }
 
 .navbar-notif-dropdown {
   background-color: #FFFFFF;
-  border: 1px solid #E6E2DC;
+  border: 1px solid #D7E0D8;
   border-radius: 14px;
-  box-shadow: 0 20px 50px -14px rgba(28, 27, 24, 0.22);
+  box-shadow: 0 20px 50px -14px rgba(19, 42, 36, 0.22);
   animation: ev-notif-in 0.16s ease-out;
 }
 

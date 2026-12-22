@@ -16,7 +16,7 @@ export default function EventCard({ event }) {
   return (
     <Link to={`/events/${event.id}`} className="event-card group">
       {/* Photo Frame */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1C1B18]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#132A24]">
         <img
           src={event.image_url || '/images/event-technology.jpg'}
           alt={event.title}
@@ -25,18 +25,18 @@ export default function EventCard({ event }) {
           }}
           className="event-card-image h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B18]/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#132A24]/60 via-transparent to-transparent" />
 
         {/* Date Pill */}
         <div className="event-card-date absolute top-3 left-3 px-2.5 py-1.5 text-center leading-none min-w-[48px]">
-          <p className="text-[10px] font-bold tracking-wider text-[#B84A32]">{month}</p>
-          <p className="font-display text-lg font-bold text-[#1C1B18] mt-0.5 tabular-nums">{day}</p>
+          <p className="text-[10px] font-bold tracking-wider text-[#145A4A]">{month}</p>
+          <p className="font-display text-lg font-bold text-[#132A24] mt-0.5 tabular-nums">{day}</p>
         </div>
 
         {/* Category + Booked */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5">
           {isRegistered && <StatusBadge status="confirmed" label="Booked" />}
-          <span className="px-2.5 py-1 rounded-full bg-[#1C1B18]/75 backdrop-blur-sm text-white text-[11px] font-medium">
+          <span className="px-2.5 py-1 rounded-full bg-[#132A24]/75 backdrop-blur-sm text-white text-[11px] font-medium">
             {event.category_name}
           </span>
         </div>
@@ -52,25 +52,25 @@ export default function EventCard({ event }) {
 
       {/* Content */}
       <div className="flex-1 flex flex-col p-5">
-        <h3 className="font-display text-[17px] font-bold text-[#1C1B18] leading-snug group-hover:text-[#B84A32] transition-colors line-clamp-1">
+        <h3 className="font-display text-[17px] font-bold text-[#132A24] leading-snug group-hover:text-[#145A4A] transition-colors line-clamp-1">
           {event.title}
         </h3>
-        <p className="text-sm text-[#5C5852] mt-1.5 line-clamp-2 leading-relaxed flex-1">
+        <p className="text-sm text-[#4A635C] mt-1.5 line-clamp-2 leading-relaxed flex-1">
           {event.description}
         </p>
 
-        <div className="mt-4 flex items-center gap-1.5 text-xs font-medium text-[#5C5852]">
-          <MapPin className="h-3.5 w-3.5 text-[#B84A32] shrink-0" />
+        <div className="mt-4 flex items-center gap-1.5 text-xs font-medium text-[#4A635C]">
+          <MapPin className="h-3.5 w-3.5 text-[#145A4A] shrink-0" />
           <span className="truncate">{event.location}</span>
         </div>
 
         {/* Capacity Footer */}
-        <div className="mt-4 pt-3.5 border-t border-[#F2EFEA]">
+        <div className="mt-4 pt-3.5 border-t border-[#E9EFEA]">
           <div className="flex items-center justify-between text-xs mb-1.5 tabular-nums">
-            <span className="text-[#5C5852] font-medium">
+            <span className="text-[#4A635C] font-medium">
               {registered} of {capacity} seats booked
             </span>
-            <span className={`font-semibold ${isFull ? 'text-[#9B2C3B]' : 'text-[#1F6E52]'}`}>
+            <span className={`font-semibold ${isFull ? 'text-[#9B2C3B]' : 'text-[#145A4A]'}`}>
               {isFull ? 'Full' : `${seatsLeft} left`}
             </span>
           </div>
@@ -79,16 +79,16 @@ export default function EventCard({ event }) {
               className="event-card-meter-fill"
               style={{
                 width: `${fillPct}%`,
-                backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#B84A32' : '#1F6E52',
+                backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#145A4A' : '#145A4A',
               }}
             />
           </div>
 
           <div className="mt-3.5 flex items-center justify-between text-xs">
-            <span className="text-[#8C877E] font-medium">
+            <span className="text-[#6D827B] font-medium">
               {event.status === 'published' ? 'Open for registration' : event.status}
             </span>
-            <span className="inline-flex items-center gap-1 font-semibold text-[#1C1B18] group-hover:text-[#B84A32] transition-colors">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#132A24] group-hover:text-[#145A4A] transition-colors">
               View Details
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>

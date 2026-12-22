@@ -63,30 +63,30 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
       <Navbar />
 
       {/* Warm Editorial Split Hero */}
       <section className="home-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FBF1EE] text-[#9C3B26] text-xs font-semibold">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E7F3EF] text-[#0E4639] text-xs font-semibold">
               <Ticket className="h-3.5 w-3.5" />
               Instant Ticket ID Check-In
             </span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#1C1B18] leading-[1.08] tracking-tight">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#132A24] leading-[1.08] tracking-tight">
               Discover events worth showing up for.
             </h1>
 
-            <p className="text-base sm:text-lg text-[#5C5852] leading-relaxed max-w-lg">
+            <p className="text-base sm:text-lg text-[#4A635C] leading-relaxed max-w-lg">
               Reserve seats for tech summits, Qawali nights, sports finals, and workshops in seconds — then check in smoothly with your personal Ticket ID.
             </p>
 
             {/* Primary Search Bar */}
             <div className="flex flex-col sm:flex-row gap-2.5 max-w-xl pt-1">
               <div className="relative flex-1">
-                <Search className="h-4 w-4 text-[#8C877E] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="h-4 w-4 text-[#6D827B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={filters.search}
@@ -108,31 +108,31 @@ export default function HomePage() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-medium text-[#8C877E]">
+            <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-medium text-[#6D827B]">
               <span>
-                <strong className="text-[#1C1B18] font-semibold tabular-nums">{events.length}</strong> published events
+                <strong className="text-[#132A24] font-semibold tabular-nums">{events.length}</strong> published events
               </span>
               <span>
-                <strong className="text-[#1C1B18] font-semibold tabular-nums">{categories.length}</strong> categories
+                <strong className="text-[#132A24] font-semibold tabular-nums">{categories.length}</strong> categories
               </span>
               <span>Free instant booking</span>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="home-hero-photo relative aspect-[16/11] bg-[#1C1B18]">
+            <div className="home-hero-photo relative aspect-[16/11] bg-[#132A24]">
               <img
                 src="/images/event-music.jpg"
                 alt="Evening cultural concert courtyard"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B18]/65 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#132A24]/65 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
                 <div>
                   <p className="text-xs font-medium text-white/80">Featured Experience</p>
                   <p className="font-display text-xl font-bold mt-0.5">Live Concerts & Cultural Evenings</p>
                 </div>
-                <span className="shrink-0 px-3 py-1 rounded-full bg-white/95 text-[#1C1B18] text-xs font-semibold">
+                <span className="shrink-0 px-3 py-1 rounded-full bg-white/95 text-[#132A24] text-xs font-semibold">
                   Open Now
                 </span>
               </div>
@@ -160,7 +160,7 @@ export default function HomePage() {
                 className={`home-category-pill ${active ? 'home-category-pill--active' : ''}`}
               >
                 <span>{cat.name}</span>
-                <span className={`text-[11px] tabular-nums ${active ? 'text-white/75' : 'text-[#8C877E]'}`}>
+                <span className={`text-[11px] tabular-nums ${active ? 'text-white/75' : 'text-[#6D827B]'}`}>
                   {cat.event_count}
                 </span>
               </button>
@@ -179,10 +179,10 @@ export default function HomePage() {
         {/* Heading */}
         <div className="flex items-end justify-between pt-2">
           <div>
-            <h2 className="font-display text-2xl font-bold text-[#1C1B18]">
+            <h2 className="font-display text-2xl font-bold text-[#132A24]">
               Upcoming Events
             </h2>
-            <p className="text-sm text-[#5C5852] mt-0.5 tabular-nums">
+            <p className="text-sm text-[#4A635C] mt-0.5 tabular-nums">
               {loading ? 'Updating list...' : `${events.length} event${events.length === 1 ? '' : 's'} available`}
             </p>
           </div>
@@ -215,9 +215,9 @@ export default function HomePage() {
         )}
       </main>
 
-      <footer className="border-t border-[#E6E2DC] bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8C877E]">
-          <p className="font-semibold text-[#1C1B18]">Eventra — Event Management & Registration System</p>
+      <footer className="border-t border-[#D7E0D8] bg-white mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6D827B]">
+          <p className="font-semibold text-[#132A24]">Eventra — Event Management & Registration System</p>
           <p>Group 8 · React · Node.js · Express · PostgreSQL</p>
         </div>
       </footer>

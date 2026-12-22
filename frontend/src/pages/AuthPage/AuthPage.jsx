@@ -76,12 +76,12 @@ export default function AuthPage({ defaultMode = 'login' }) {
       className="auth-page-bg flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
       style={{ backgroundImage: "url('/images/auth-bg.jpg')" }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-[#141311]/30 via-[#141311]/40 to-[#141311]/62 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0E241E]/30 via-[#0E241E]/40 to-[#0E241E]/62 pointer-events-none" />
 
       {/* Centered Login / Register Glass Box ONLY */}
       <div className="auth-glass-card relative z-10 w-full max-w-[420px] p-7 sm:p-8 text-white">
         <Link to="/" className="flex items-center justify-center gap-2.5 mb-6 group">
-          <div className="h-9 w-9 rounded-xl bg-[#B84A32] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <div className="h-9 w-9 rounded-xl bg-[#145A4A] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
             <Calendar className="h-4 w-4" />
           </div>
           <span className="font-display text-2xl font-bold tracking-tight text-white">
@@ -115,7 +115,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
         )}
 
         {notice && (
-          <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-[#1F6E52]/30 border border-emerald-300/35 px-3.5 py-2.5 text-xs text-emerald-100 leading-relaxed">
+          <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-[#145A4A]/30 border border-emerald-300/35 px-3.5 py-2.5 text-xs text-emerald-100 leading-relaxed">
             <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-200" />
             <span>{notice}</span>
           </div>
@@ -185,7 +185,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
                       onClick={() => setForm((prev) => ({ ...prev, role }))}
                       className={`py-2.5 px-3 rounded-xl text-xs font-semibold capitalize border transition ${
                         selected
-                          ? 'bg-white text-[#1C1B18] border-white'
+                          ? 'bg-white text-[#132A24] border-white'
                           : 'bg-white/5 border-white/20 text-white/75 hover:bg-white/12'
                       }`}
                     >
@@ -225,7 +225,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
               <button
                 type="button"
                 onClick={() => switchMode('register')}
-                className="font-semibold text-white underline underline-offset-4 hover:text-[#E7A291] transition"
+                className="font-semibold text-white underline underline-offset-4 hover:text-[#8ECBB9] transition"
               >
                 Register
               </button>
@@ -236,7 +236,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="font-semibold text-white underline underline-offset-4 hover:text-[#E7A291] transition"
+                className="font-semibold text-white underline underline-offset-4 hover:text-[#8ECBB9] transition"
               >
                 Login
               </button>

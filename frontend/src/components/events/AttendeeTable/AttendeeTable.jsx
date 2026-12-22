@@ -6,7 +6,7 @@ import './AttendeeTable.css';
 export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegistration, busyId, eventCancelled }) {
   if (attendees.length === 0) {
     return (
-      <div className="text-center py-12 px-4 text-sm text-[#5C5852] bg-white rounded-2xl border border-[#E6E2DC]">
+      <div className="text-center py-12 px-4 text-sm text-[#4A635C] bg-white rounded-2xl border border-[#D7E0D8]">
         No attendee registrations match your current filters.
       </div>
     );
@@ -35,12 +35,12 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
                 <tr key={row.registration_id}>
                   <td className="py-3.5 px-5">
                     <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-full bg-[#F2EFEA] text-[#1C1B18] text-xs font-bold flex items-center justify-center uppercase shrink-0">
+                      <div className="h-9 w-9 rounded-full bg-[#E9EFEA] text-[#132A24] text-xs font-bold flex items-center justify-center uppercase shrink-0">
                         {row.attendee_name?.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-semibold text-[#1C1B18]">{row.attendee_name}</p>
-                        <p className="text-xs text-[#8C877E]">{row.attendee_email}</p>
+                        <p className="font-semibold text-[#132A24]">{row.attendee_name}</p>
+                        <p className="text-xs text-[#6D827B]">{row.attendee_email}</p>
                       </div>
                     </div>
                   </td>
@@ -49,7 +49,7 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
                       {row.ticket_id || formatTicketId(row.registration_id)}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 text-xs text-[#5C5852] whitespace-nowrap tabular-nums">
+                  <td className="py-3.5 px-4 text-xs text-[#4A635C] whitespace-nowrap tabular-nums">
                     {formatDateTime(row.registration_date)}
                   </td>
                   <td className="py-3.5 px-4">
@@ -59,12 +59,12 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
                     {row.checked_in ? (
                       <div>
                         <StatusBadge status="checked_in" />
-                        <p className="text-[11px] text-[#8C877E] mt-1 tabular-nums">
+                        <p className="text-[11px] text-[#6D827B] mt-1 tabular-nums">
                           {formatDateTime(row.check_in_time)}
                         </p>
                       </div>
                     ) : (
-                      <span className="text-xs text-[#8C877E]">Not checked in</span>
+                      <span className="text-xs text-[#6D827B]">Not checked in</span>
                     )}
                   </td>
                   <td className="py-3.5 px-5 text-right whitespace-nowrap">
@@ -75,8 +75,8 @@ export default function AttendeeTable({ attendees, onToggleCheckIn, onCancelRegi
                           onClick={() => onToggleCheckIn(row.registration_id, !row.checked_in)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition disabled:opacity-50 ${
                             row.checked_in
-                              ? 'bg-[#F2EFEA] text-[#1C1B18] hover:bg-[#E6E2DC]'
-                              : 'bg-[#1F6E52] text-white hover:bg-[#195942]'
+                              ? 'bg-[#E9EFEA] text-[#132A24] hover:bg-[#D7E0D8]'
+                              : 'bg-[#145A4A] text-white hover:bg-[#0E4639]'
                           }`}
                         >
                           {row.checked_in ? (

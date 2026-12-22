@@ -31,22 +31,22 @@ export const ToastProvider = ({ children }) => {
       <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
           const config = {
-            success: { Icon: CheckCircle2, iconClass: 'text-[#1F6E52]', borderClass: 'border-[#CCE4D9]' },
+            success: { Icon: CheckCircle2, iconClass: 'text-[#145A4A]', borderClass: 'border-[#BCDAD0]' },
             error: { Icon: AlertCircle, iconClass: 'text-[#9B2C3B]', borderClass: 'border-[#EBC8CE]' },
-            info: { Icon: Info, iconClass: 'text-[#5C5852]', borderClass: 'border-[#E6E2DC]' },
+            info: { Icon: Info, iconClass: 'text-[#4A635C]', borderClass: 'border-[#D7E0D8]' },
           }[t.type];
           const Icon = config.Icon;
 
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl bg-white border ${config.borderClass} px-4 py-3.5 shadow-[0_10px_30px_-8px_rgba(28,27,24,0.18)] transition-all duration-200`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl bg-white border ${config.borderClass} px-4 py-3.5 shadow-[0_10px_30px_-8px_rgba(19,42,36,0.18)] transition-all duration-200`}
             >
               <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${config.iconClass}`} />
-              <p className="text-sm font-medium leading-snug text-[#1C1B18] flex-1">{t.message}</p>
+              <p className="text-sm font-medium leading-snug text-[#132A24] flex-1">{t.message}</p>
               <button
                 onClick={() => dismiss(t.id)}
-                className="text-[#8C877E] hover:text-[#1C1B18] transition-colors shrink-0"
+                className="text-[#6D827B] hover:text-[#132A24] transition-colors shrink-0"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

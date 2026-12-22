@@ -8,7 +8,7 @@
 }
 
 .auth-glass-card {
-  background: rgba(20, 19, 17, 0.72);
+  background: rgba(14, 34, 29, 0.72);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -43,7 +43,7 @@
 
 .auth-toggle-btn--active {
   background-color: #FFFFFF;
-  color: #1C1B18;
+  color: #132A24;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
@@ -65,15 +65,15 @@
 .auth-input:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(212, 113, 90, 0.9);
-  box-shadow: 0 0 0 3px rgba(184, 74, 50, 0.28);
+  border-color: rgba(194, 109, 58, 0.9);
+  box-shadow: 0 0 0 3px rgba(20, 90, 74, 0.28);
 }
 
 .auth-submit {
   width: 100%;
   padding: 0.82rem 1rem;
   border-radius: 11px;
-  background-color: #B84A32;
+  background-color: #145A4A;
   color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 600;
@@ -81,8 +81,8 @@
 }
 
 .auth-submit:hover:not(:disabled) {
-  background-color: #CA573E;
-  box-shadow: 0 10px 24px -8px rgba(184, 74, 50, 0.55);
+  background-color: #1B725E;
+  box-shadow: 0 10px 24px -8px rgba(20, 90, 74, 0.55);
 }
 
 .auth-submit:disabled {

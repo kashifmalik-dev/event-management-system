@@ -3,7 +3,7 @@
   display: block;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #1C1B18;
+  color: #132A24;
   margin-bottom: 0.4rem;
 }
 
@@ -21,6 +21,6 @@
 }
 
 .event-form-cover--selected {
-  border-color: #B84A32;
-  box-shadow: 0 0 0 2px rgba(184, 74, 50, 0.22);
+  border-color: #145A4A;
+  box-shadow: 0 0 0 2px rgba(20, 90, 74, 0.22);
 }

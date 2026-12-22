@@ -1,7 +1,7 @@
 /* SidebarLayout — Clean calm portal rail */
 .sidebar-rail {
   background-color: #FFFFFF;
-  border-right: 1px solid #E6E2DC;
+  border-right: 1px solid #D7E0D8;
 }
 
 .sidebar-nav-item {
@@ -13,24 +13,24 @@
   border-radius: 10px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #5C5852;
+  color: #4A635C;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-nav-item:hover {
-  background-color: #F2EFEA;
-  color: #1C1B18;
+  background-color: #E9EFEA;
+  color: #132A24;
 }
 
 .sidebar-nav-item--active {
-  background-color: #FBF1EE;
-  color: #9C3B26;
+  background-color: #E7F3EF;
+  color: #0E4639;
   font-weight: 600;
 }
 
 .sidebar-nav-item--active:hover {
-  background-color: #FBF1EE;
-  color: #9C3B26;
+  background-color: #E7F3EF;
+  color: #0E4639;
 }
 
 .sidebar-drawer {

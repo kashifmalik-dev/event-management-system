@@ -89,14 +89,14 @@ export default function OrganizerEventManage() {
     stats.confirmed_count > 0 ? Math.round((stats.checked_in_count / stats.confirmed_count) * 100) : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
       <Navbar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div>
           <Link
             to={backPath}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C5852] hover:text-[#1C1B18] mb-3 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A635C] hover:text-[#132A24] mb-3 transition"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Dashboard
           </Link>
@@ -104,12 +104,12 @@ export default function OrganizerEventManage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1B18]">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#132A24]">
                     {event.title}
                   </h1>
                   <StatusBadge status={event.status} />
                 </div>
-                <p className="text-sm text-[#5C5852] mt-1">
+                <p className="text-sm text-[#4A635C] mt-1">
                   {formatDate(event.event_date)} · {formatTime(event.start_time)} – {formatTime(event.end_time)} · {event.location}
                 </p>
               </div>
@@ -150,7 +150,7 @@ export default function OrganizerEventManage() {
 
         <div className="event-manage-filters grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="relative">
-            <Search className="h-4 w-4 text-[#8C877E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="h-4 w-4 text-[#6D827B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={filters.search}

@@ -3,10 +3,10 @@
   display: flex;
   flex-direction: column;
   background-color: #FFFFFF;
-  border: 1px solid #E6E2DC;
+  border: 1px solid #D7E0D8;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 20px -12px rgba(28, 27, 24, 0.09);
+  box-shadow: 0 1px 2px rgba(19, 42, 36, 0.04), 0 6px 20px -12px rgba(19, 42, 36, 0.09);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s ease;
@@ -14,8 +14,8 @@
 
 .event-card:hover {
   transform: translateY(-4px);
-  border-color: #D5CFC6;
-  box-shadow: 0 8px 18px -6px rgba(28, 27, 24, 0.08), 0 22px 36px -16px rgba(28, 27, 24, 0.16);
+  border-color: #BFCBC1;
+  box-shadow: 0 8px 18px -6px rgba(19, 42, 36, 0.08), 0 22px 36px -16px rgba(19, 42, 36, 0.16);
 }
 
 .event-card-image {
@@ -31,13 +31,13 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 11px;
-  box-shadow: 0 4px 12px rgba(28, 27, 24, 0.16);
+  box-shadow: 0 4px 12px rgba(19, 42, 36, 0.16);
 }
 
 .event-card-meter {
   height: 5px;
   border-radius: 9999px;
-  background-color: #F2EFEA;
+  background-color: #E9EFEA;
   overflow: hidden;
 }
 

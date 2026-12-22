@@ -7,9 +7,9 @@ export default function EmptyState({ icon: Icon = CalendarX2, title, description
       <div className="empty-state-icon">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="font-display text-base font-bold text-[#1C1B18]">{title}</h3>
+      <h3 className="font-display text-base font-bold text-[#132A24]">{title}</h3>
       {description && (
-        <p className="text-sm text-[#5C5852] mt-1 max-w-sm leading-relaxed">{description}</p>
+        <p className="text-sm text-[#4A635C] mt-1 max-w-sm leading-relaxed">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </div>

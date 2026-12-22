@@ -241,7 +241,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E6E2DC]">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#D7E0D8]">
           <button type="button" onClick={onClose} className="btn-secondary px-4 py-2.5">
             Cancel
           </button>

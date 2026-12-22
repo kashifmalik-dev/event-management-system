@@ -89,7 +89,7 @@ export default function EventDetailsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
+      <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
         <Navbar />
         <LoadingSpinner label="Loading event details..." />
       </div>
@@ -98,12 +98,12 @@ export default function EventDetailsPage() {
 
   if (error || !event) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
+      <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
         <Navbar />
         <div className="max-w-xl mx-auto px-4 py-16 text-center">
           <div className="event-details-panel p-10">
-            <AlertTriangle className="h-9 w-9 text-[#B84A32] mx-auto mb-3" />
-            <h2 className="font-display text-xl font-bold text-[#1C1B18]">
+            <AlertTriangle className="h-9 w-9 text-[#145A4A] mx-auto mb-3" />
+            <h2 className="font-display text-xl font-bold text-[#132A24]">
               {error || 'Event not found'}
             </h2>
             <Link to="/" className="btn-primary mt-5 px-5 py-2.5">
@@ -124,7 +124,7 @@ export default function EventDetailsPage() {
   const isOwnerOrAdmin = user && (user.role === 'admin' || user.id === event.organizer_id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
       <Navbar />
 
       {/* Cover Banner */}
@@ -137,7 +137,7 @@ export default function EventDetailsPage() {
           }}
           className="event-details-hero-img absolute inset-0 w-full h-full opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B18] via-[#1C1B18]/65 to-[#1C1B18]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#132A24] via-[#132A24]/65 to-[#132A24]/25" />
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <Link
@@ -161,15 +161,15 @@ export default function EventDetailsPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-white/90 font-medium">
             <span className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#E49A88]" />
+              <Calendar className="h-4 w-4 text-[#8ECBB9]" />
               {formatDate(event.event_date)}
             </span>
             <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#E49A88]" />
+              <Clock className="h-4 w-4 text-[#8ECBB9]" />
               {formatTime(event.start_time)} – {formatTime(event.end_time)}
             </span>
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#E49A88]" />
+              <MapPin className="h-4 w-4 text-[#8ECBB9]" />
               {event.location}
             </span>
           </div>
@@ -180,30 +180,30 @@ export default function EventDetailsPage() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           <div className="event-details-panel p-6 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-[#1C1B18] mb-3">
+            <h2 className="font-display text-xl font-bold text-[#132A24] mb-3">
               About This Event
             </h2>
-            <p className="text-[#5C5852] leading-relaxed whitespace-pre-line">
+            <p className="text-[#4A635C] leading-relaxed whitespace-pre-line">
               {event.description}
             </p>
           </div>
 
           <div className="event-details-panel p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <p className="text-xs font-semibold text-[#8C877E] uppercase tracking-wider mb-1.5">
+              <p className="text-xs font-semibold text-[#6D827B] uppercase tracking-wider mb-1.5">
                 Venue & Check-In
               </p>
-              <p className="text-base font-bold text-[#1C1B18]">{event.location}</p>
-              <p className="text-xs text-[#5C5852] mt-1 leading-relaxed">
+              <p className="text-base font-bold text-[#132A24]">{event.location}</p>
+              <p className="text-xs text-[#4A635C] mt-1 leading-relaxed">
                 Arrive 15 minutes early and share your Ticket ID at the entrance desk.
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold text-[#8C877E] uppercase tracking-wider mb-1.5">
+              <p className="text-xs font-semibold text-[#6D827B] uppercase tracking-wider mb-1.5">
                 Organized By
               </p>
-              <p className="text-base font-bold text-[#1C1B18]">{event.organizer_name}</p>
-              <p className="text-xs text-[#5C5852] mt-1">{event.organizer_email}</p>
+              <p className="text-base font-bold text-[#132A24]">{event.organizer_name}</p>
+              <p className="text-xs text-[#4A635C] mt-1">{event.organizer_email}</p>
             </div>
           </div>
         </div>
@@ -212,23 +212,23 @@ export default function EventDetailsPage() {
         <aside className="lg:col-span-1">
           <div className="event-details-panel sticky top-24 p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#5C5852]">Seat Availability</span>
-              <span className={`text-sm font-bold ${isFull ? 'text-[#9B2C3B]' : 'text-[#1F6E52]'}`}>
+              <span className="text-xs font-semibold text-[#4A635C]">Seat Availability</span>
+              <span className={`text-sm font-bold ${isFull ? 'text-[#9B2C3B]' : 'text-[#145A4A]'}`}>
                 {isFull ? 'Sold Out' : `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} left`}
               </span>
             </div>
 
             <div>
-              <div className="h-2 w-full rounded-full bg-[#F2EFEA] overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-[#E9EFEA] overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${fillPct}%`,
-                    backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#B84A32' : '#1F6E52',
+                    backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#145A4A' : '#145A4A',
                   }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between text-xs text-[#5C5852] font-medium tabular-nums">
+              <div className="mt-2 flex items-center justify-between text-xs text-[#4A635C] font-medium tabular-nums">
                 <span className="flex items-center gap-1">
                   <Users className="h-3.5 w-3.5" /> {registered} registered
                 </span>
@@ -238,10 +238,10 @@ export default function EventDetailsPage() {
 
             {isOwnerOrAdmin ? (
               <div className="space-y-3 pt-1">
-                <div className="rounded-xl bg-[#F2EFEA] p-3.5 flex items-start gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-[#1C1B18] shrink-0 mt-0.5" />
-                  <p className="text-xs text-[#5C5852] leading-relaxed">
-                    You manage this event. <strong className="text-[#1C1B18] tabular-nums">{event.checked_in_count || 0} of {registered}</strong> attendees are checked in.
+                <div className="rounded-xl bg-[#E9EFEA] p-3.5 flex items-start gap-2.5">
+                  <ShieldCheck className="h-5 w-5 text-[#132A24] shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#4A635C] leading-relaxed">
+                    You manage this event. <strong className="text-[#132A24] tabular-nums">{event.checked_in_count || 0} of {registered}</strong> attendees are checked in.
                   </p>
                 </div>
                 <Link
@@ -254,22 +254,22 @@ export default function EventDetailsPage() {
               </div>
             ) : isConfirmed ? (
               <div className="space-y-3 pt-1">
-                <div className="rounded-xl bg-[#EDF6F2] border border-[#CDE6DA] p-4 space-y-1.5">
-                  <div className="flex items-center gap-2 text-[#1F6E52] font-bold text-sm">
+                <div className="rounded-xl bg-[#E7F3EF] border border-[#BCDAD0] p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#145A4A] font-bold text-sm">
                     <CheckCircle2 className="h-4 w-4" />
                     Registration Confirmed
                   </div>
-                  <p className="text-xs text-[#1F6E52]">
+                  <p className="text-xs text-[#145A4A]">
                     Ticket ID:{' '}
-                    <span className="font-mono font-bold bg-white px-2 py-0.5 rounded border border-[#CDE6DA] text-[#1C1B18]">
+                    <span className="font-mono font-bold bg-white px-2 py-0.5 rounded border border-[#BCDAD0] text-[#132A24]">
                       {event.my_ticket_id || formatTicketId(event.my_registration_id)}
                     </span>
                   </p>
-                  <p className="text-xs text-[#1F6E52]/85">
+                  <p className="text-xs text-[#145A4A]/85">
                     Booked on {formatDateTime(event.my_registration_date)}
                   </p>
                   {event.my_checked_in && (
-                    <p className="text-xs font-semibold text-[#1C1B18] pt-1">
+                    <p className="text-xs font-semibold text-[#132A24] pt-1">
                       Checked in on {formatDateTime(event.my_check_in_time)}
                     </p>
                   )}
@@ -290,8 +290,8 @@ export default function EventDetailsPage() {
                 )}
               </div>
             ) : user && user.role !== 'attendee' ? (
-              <div className="rounded-xl bg-[#F2EFEA] p-3.5 text-xs text-[#5C5852] leading-relaxed">
-                Signed in as <strong className="capitalize text-[#1C1B18]">{user.role}</strong>. Event registration is available for attendee accounts.
+              <div className="rounded-xl bg-[#E9EFEA] p-3.5 text-xs text-[#4A635C] leading-relaxed">
+                Signed in as <strong className="capitalize text-[#132A24]">{user.role}</strong>. Event registration is available for attendee accounts.
               </div>
             ) : (
               <div className="space-y-2.5 pt-1">

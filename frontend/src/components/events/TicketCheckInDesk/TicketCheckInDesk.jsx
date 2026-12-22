@@ -113,7 +113,7 @@ export default function TicketCheckInDesk({
   };
 
   const resultStyles = {
-    success: 'bg-[#EDF6F2] border-[#CDE6DA] text-[#1F6E52]',
+    success: 'bg-[#E7F3EF] border-[#BCDAD0] text-[#145A4A]',
     warn: 'bg-[#FBF4E6] border-[#EDD9B3] text-[#8F5A12]',
     error: 'bg-[#FAEEF0] border-[#EBC9CE] text-[#9B2C3B]',
   };
@@ -129,15 +129,15 @@ export default function TicketCheckInDesk({
     <div className="space-y-4">
       <div className="checkin-card">
         <div className="flex items-start gap-3 mb-5">
-          <div className="h-10 w-10 rounded-xl bg-[#FBF1EE] text-[#B84A32] flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-xl bg-[#E7F3EF] text-[#145A4A] flex items-center justify-center shrink-0">
             <Ticket className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-[#1C1B18]">
+            <h2 className="font-display text-lg font-bold text-[#132A24]">
               Check In by Ticket ID
             </h2>
-            <p className="text-sm text-[#5C5852] mt-0.5">
-              Type an attendee’s Ticket ID (like <span className="font-mono font-semibold text-[#1C1B18]">EVT-00012</span>) to verify and record their arrival.
+            <p className="text-sm text-[#4A635C] mt-0.5">
+              Type an attendee’s Ticket ID (like <span className="font-mono font-semibold text-[#132A24]">EVT-00012</span>) to verify and record their arrival.
             </p>
           </div>
         </div>
@@ -195,15 +195,15 @@ export default function TicketCheckInDesk({
       {activeEvent && (
         <div className="capacity-bar-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="h-9 w-9 rounded-lg bg-white border border-[#E3DED6] text-[#1F6E52] flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-lg bg-white border border-[#CCD8CE] text-[#145A4A] flex items-center justify-center shrink-0">
               <Armchair className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#1C1B18]">
+              <p className="text-sm font-semibold text-[#132A24]">
                 Seat Capacity — {activeEvent.title}
               </p>
-              <p className="text-xs text-[#5C5852] mt-0.5">
-                Currently <strong className="tabular-nums text-[#1C1B18]">{activeEvent.capacity}</strong> seats. Upgrade instantly when more guests request spots.
+              <p className="text-xs text-[#4A635C] mt-0.5">
+                Currently <strong className="tabular-nums text-[#132A24]">{activeEvent.capacity}</strong> seats. Upgrade instantly when more guests request spots.
               </p>
             </div>
           </div>

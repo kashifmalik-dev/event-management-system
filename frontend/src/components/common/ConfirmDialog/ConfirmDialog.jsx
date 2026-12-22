@@ -14,7 +14,7 @@ export default function ConfirmDialog({
 }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-[#5C5852] leading-relaxed">{message}</p>
+      <p className="text-sm text-[#4A635C] leading-relaxed">{message}</p>
       <div className="mt-6 flex items-center justify-end gap-2.5">
         <button
           type="button"

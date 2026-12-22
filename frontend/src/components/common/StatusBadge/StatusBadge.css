@@ -22,9 +22,9 @@
 }
 
 .status-badge--sage {
-  color: #1F6E52;
-  background-color: #EDF6F2;
-  border-color: #CDE6DA;
+  color: #145A4A;
+  background-color: #E7F3EF;
+  border-color: #BCDAD0;
 }
 
 .status-badge--bronze {
@@ -40,19 +40,19 @@
 }
 
 .status-badge--terracotta {
-  color: #9C3B26;
-  background-color: #FBF1EE;
-  border-color: #EFCFC7;
+  color: #0E4639;
+  background-color: #E7F3EF;
+  border-color: #BCDAD0;
 }
 
 .status-badge--charcoal {
   color: #FFFFFF;
-  background-color: #1C1B18;
-  border-color: #1C1B18;
+  background-color: #132A24;
+  border-color: #132A24;
 }
 
 .status-badge--neutral {
-  color: #5C5852;
-  background-color: #F2EFEA;
-  border-color: #E3DED6;
+  color: #4A635C;
+  background-color: #E9EFEA;
+  border-color: #CCD8CE;
 }

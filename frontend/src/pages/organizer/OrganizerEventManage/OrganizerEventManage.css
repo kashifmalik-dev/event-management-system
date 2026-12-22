@@ -1,8 +1,8 @@
 /* OrganizerEventManage styles */
 .event-manage-filters {
   background-color: #FFFFFF;
-  border: 1px solid #E6E2DC;
+  border: 1px solid #D7E0D8;
   border-radius: 14px;
   padding: 0.75rem;
-  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.03), 0 6px 18px -14px rgba(28, 27, 24, 0.09);
+  box-shadow: 0 1px 2px rgba(19, 42, 36, 0.03), 0 6px 18px -14px rgba(19, 42, 36, 0.09);
 }
