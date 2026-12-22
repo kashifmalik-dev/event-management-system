@@ -1,12 +1,62 @@
-/* OrganizerDashboard styles */
-.organizer-event-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* OrganizerDashboard — Studio Production Console */
+.prod-event-strip {
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.organizer-event-card:hover {
-  transform: translateY(-2px);
+.prod-event-strip:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 #141311;
 }
 
-.organizer-progress-bar {
+/* Signature Dual-Track Hatched Telemetry Bar */
+.telemetry-track {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  background-color: #EFECE6;
+  border: 1px solid #141311;
+  overflow: hidden;
+}
+
+.telemetry-fill-registered {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #D9381E,
+    #D9381E 5px,
+    #B52A13 5px,
+    #B52A13 10px
+  );
   transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.telemetry-fill-checkedin {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: #174E3C;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prod-filter-tab {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(20, 19, 17, 0.25);
+  background-color: #FAF9F6;
+  color: #4A4741;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.prod-filter-tab--active {
+  background-color: #141311;
+  border-color: #141311;
+  color: #FAF9F6;
 }

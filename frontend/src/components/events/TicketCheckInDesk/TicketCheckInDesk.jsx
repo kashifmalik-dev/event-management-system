@@ -24,9 +24,8 @@ export default function TicketCheckInDesk({
   const [ticketInput, setTicketInput] = useState('');
   const [chosenEventId, setChosenEventId] = useState(lockedEventId ? String(lockedEventId) : 'all');
   const [checking, setChecking] = useState(false);
-  const [result, setResult] = useState(null); // { tone: 'success'|'warn'|'error', title, detail, ticket }
+  const [result, setResult] = useState(null);
 
-  // Inline Seat Capacity Upgrade state
   const activeEvent =
     selectedEvent ||
     events.find((e) => String(e.id) === String(lockedEventId || chosenEventId)) ||
@@ -49,10 +48,8 @@ export default function TicketCheckInDesk({
       const { data } = await api.post('/registrations/check-in-by-ticket', payload);
       setResult({
         tone: 'success',
-        title: `Verified & Checked In — ${data.ticket.ticket_id}`,
+        title: `VERIFIED & ADMITTED — ${data.ticket.ticket_id}`,
         detail: `${data.ticket.attendee_name} (${data.ticket.attendee_email}) · ${data.ticket.event_title}`,
-        ticket: data.ticket,
-        stats: data.stats,
       });
       setTicketInput('');
       toast.success(data.message);
@@ -62,16 +59,15 @@ export default function TicketCheckInDesk({
       if (resData?.alreadyCheckedIn) {
         setResult({
           tone: 'warn',
-          title: `Already Checked In — ${resData.ticket.ticket_id}`,
-          detail: `${resData.ticket.attendee_name} checked in on ${formatDateTime(
+          title: `DUPLICATE ENTRY — ${resData.ticket.ticket_id}`,
+          detail: `${resData.ticket.attendee_name} was already checked in on ${formatDateTime(
             resData.ticket.check_in_time
           )}.`,
-          ticket: resData.ticket,
         });
       } else {
         setResult({
           tone: 'error',
-          title: 'Ticket Verification Failed',
+          title: 'VERIFICATION REJECTED',
           detail: err.userMessage || 'Invalid or cancelled ticket.',
         });
       }
@@ -118,9 +114,9 @@ export default function TicketCheckInDesk({
   };
 
   const resultStyles = {
-    success: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-100',
-    warn: 'bg-amber-500/15 border-amber-400/50 text-amber-100',
-    error: 'bg-rose-500/15 border-rose-400/50 text-rose-100',
+    success: 'bg-[#174E3C]/35 border-[#4ADE80] text-emerald-100',
+    warn: 'bg-[#A97014]/25 border-amber-400 text-amber-100',
+    error: 'bg-[#D9381E]/25 border-[#D9381E] text-rose-100',
   };
 
   const ResultIcon =
@@ -132,21 +128,21 @@ export default function TicketCheckInDesk({
 
   return (
     <div className="space-y-4">
-      {/* Main Ticket Verification Desk */}
-      <div className="checkin-desk-card rounded-2xl p-6 text-white shadow-lg border border-white/10">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      {/* Carbon Gate Verification Terminal */}
+      <div className="gate-console p-6 text-[#FAF9F6]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#FAF9F6]/15">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9381E] flex items-center gap-2">
               <Ticket className="h-3.5 w-3.5" />
-              Ticket ID Check-In Desk
+              Gate Terminal // Ticket ID Verification
             </p>
-            <h2 className="text-xl font-extrabold font-display mt-1">
-              Verify & Check In Attendee
+            <h2 className="font-display text-2xl font-bold mt-1 tracking-tight">
+              Verify & Admit Attendee
             </h2>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Enter the attendee’s Ticket ID (for example <span className="font-mono text-amber-300">EVT-00012</span>) to verify and mark arrival instantly.
-            </p>
           </div>
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300 border border-emerald-400/40 px-2.5 py-1">
+            <span className="gate-live-led" /> Desk Online
+          </span>
         </div>
 
         <form onSubmit={handleVerify} className="grid grid-cols-1 md:grid-cols-12 gap-3">
@@ -155,13 +151,13 @@ export default function TicketCheckInDesk({
               <select
                 value={chosenEventId}
                 onChange={(e) => setChosenEventId(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-3.5 bg-[#FAF9F6]/10 border border-[#FAF9F6]/25 text-[#FAF9F6] font-mono text-xs uppercase tracking-wider focus:outline-none focus:border-[#D9381E]"
               >
-                <option value="all" className="text-slate-900">
-                  Any of my events
+                <option value="all" className="text-[#141311]">
+                  All My Events
                 </option>
                 {events.map((ev) => (
-                  <option key={ev.id} value={ev.id} className="text-slate-900">
+                  <option key={ev.id} value={ev.id} className="text-[#141311]">
                     {ev.title} ({ev.registered_count}/{ev.capacity})
                   </option>
                 ))}
@@ -174,8 +170,8 @@ export default function TicketCheckInDesk({
               type="text"
               value={ticketInput}
               onChange={(e) => setTicketInput(e.target.value.toUpperCase())}
-              placeholder="Enter Ticket ID (e.g., EVT-00012)"
-              className="checkin-ticket-input w-full px-4 py-3 rounded-xl bg-white text-slate-950 placeholder-slate-400 text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="EVT-00012"
+              className="gate-ticket-field w-full px-4 py-3 text-base font-bold uppercase placeholder-[#78736A]"
             />
           </div>
 
@@ -183,40 +179,44 @@ export default function TicketCheckInDesk({
             <button
               type="submit"
               disabled={checking || !ticketInput.trim()}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm font-bold flex items-center justify-center gap-2 transition disabled:opacity-50"
+              className="w-full h-full py-3.5 px-4 bg-[#D9381E] hover:bg-[#FAF9F6] hover:text-[#141311] text-[#FAF9F6] border border-[#D9381E] font-mono text-xs font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors disabled:opacity-45"
             >
-              {checking ? 'Verifying...' : 'Verify & Check In'}
+              {checking ? 'Checking...' : 'Verify Pass'}
               {!checking && <ArrowRight className="h-4 w-4" />}
             </button>
           </div>
         </form>
 
+        <p className="font-mono text-[10px] text-[#FAF9F6]/50 mt-3 tracking-wider">
+          TIP: ACCEPTS FULL ID (<span className="text-[#FAF9F6]/80">EVT-00012</span>) OR NUMERIC (<span className="text-[#FAF9F6]/80">12</span>). DUPLICATE ENTRIES ARE AUTOMATICALLY BLOCKED.
+        </p>
+
         {result && (
-          <div
-            className={`checkin-result-pop mt-4 rounded-xl border p-4 flex items-start gap-3 ${resultStyles[result.tone]}`}
-          >
+          <div className={`gate-receipt mt-4 p-4 flex items-start gap-3 ${resultStyles[result.tone]}`}>
             <ResultIcon className="h-5 w-5 shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <p className="text-sm font-bold">{result.title}</p>
-              <p className="text-xs opacity-90 mt-0.5">{result.detail}</p>
+              <p className="font-mono text-xs font-bold tracking-[0.08em]">{result.title}</p>
+              <p className="text-xs opacity-90 mt-1">{result.detail}</p>
             </div>
           </div>
         )}
       </div>
 
-      {/* Inline Seat Capacity Upgrade Bar */}
+      {/* Seat Capacity Upgrade Rail */}
       {activeEvent && (
-        <div className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+        <div className="seat-upgrade-rail p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="w-10 h-10 bg-[#174E3C] text-[#FAF9F6] flex items-center justify-center shrink-0">
               <Armchair className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900">
-                Seat Capacity — {activeEvent.title}
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#174E3C]">
+                Capacity Override // {activeEvent.title}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Current capacity: <strong>{activeEvent.capacity}</strong> seats · Need extra seats for requested attendees? Upgrade instantly.
+              <p className="text-sm text-[#141311] font-medium mt-0.5">
+                Current limit:{' '}
+                <strong className="font-mono tabular-nums text-base">{activeEvent.capacity}</strong>{' '}
+                seats — expand immediately when attendees request more spots.
               </p>
             </div>
           </div>
@@ -228,9 +228,9 @@ export default function TicketCheckInDesk({
                 type="button"
                 disabled={upgrading}
                 onClick={() => quickAddSeats(delta)}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition disabled:opacity-50"
+                className="ev-btn-ghost px-3 py-2 inline-flex items-center gap-1 disabled:opacity-50"
               >
-                <Plus className="h-3.5 w-3.5" /> {delta} Seats
+                <Plus className="h-3.5 w-3.5" /> {delta}
               </button>
             ))}
 
@@ -240,15 +240,15 @@ export default function TicketCheckInDesk({
                 min="1"
                 value={seatInput}
                 onChange={(e) => setSeatInput(e.target.value)}
-                placeholder="Custom total"
-                className="w-28 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                placeholder="New total"
+                className="ev-input w-28 px-3 py-2 text-xs font-mono font-bold tabular-nums"
               />
               <button
                 type="submit"
                 disabled={upgrading || !seatInput}
-                className="px-3.5 py-2 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-xs font-bold transition disabled:opacity-50"
+                className="ev-btn-primary px-3.5 py-2 disabled:opacity-45"
               >
-                Update
+                Set
               </button>
             </form>
           </div>

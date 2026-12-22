@@ -1,13 +1,55 @@
-/* SidebarLayout component styles */
-.sidebar-drawer {
-  animation: drawer-slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+/* SidebarLayout — Architectural numbered rail */
+.rail-sidebar {
+  background-color: #FAF9F6;
+  border-right: 1px solid #141311;
 }
 
-@keyframes drawer-slide-in {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+.rail-nav-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border-bottom: 1px solid rgba(20, 19, 17, 0.1);
+  text-align: left;
+  color: #4A4741;
+  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.16s ease;
+}
+
+.rail-nav-btn:hover {
+  background-color: #EFECE6;
+  color: #141311;
+  padding-left: 1.15rem;
+}
+
+.rail-nav-btn--active {
+  background-color: #141311;
+  color: #FAF9F6;
+  padding-left: 1.15rem;
+}
+
+.rail-nav-btn--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #D9381E;
+}
+
+.rail-nav-btn--active:hover {
+  background-color: #141311;
+  color: #FAF9F6;
+}
+
+.rail-drawer {
+  animation: ev-drawer-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border-right: 2px solid #141311;
+}
+
+@keyframes ev-drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }

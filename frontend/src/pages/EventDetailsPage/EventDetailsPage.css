@@ -1,9 +1,25 @@
-/* EventDetailsPage styles */
-.event-details-hero-img {
-  object-fit: cover;
-  object-position: center;
+/* EventDetailsPage — Broadsheet Exhibition Dossier */
+.dossier-hero {
+  background-color: #141311;
+  color: #FAF9F6;
+  border-bottom: 2px solid #141311;
 }
 
-.event-details-register-panel {
-  transition: box-shadow 0.2s ease;
+.dossier-hero-img {
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.06) saturate(0.88);
+}
+
+.dossier-meta-grid {
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  box-shadow: 4px 4px 0 #141311;
+}
+
+.dossier-ticket-stub {
+  background-color: #FAF9F6;
+  border: 2px solid #141311;
+  border-top: 5px solid #D9381E;
+  box-shadow: 6px 6px 0 #141311;
 }

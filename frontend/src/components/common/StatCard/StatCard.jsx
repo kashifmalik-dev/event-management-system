@@ -1,28 +1,26 @@
 import './StatCard.css';
 
 export default function StatCard({ label, value, subtitle, icon: Icon, accent = 'slate' }) {
-  const accents = {
-    slate: 'bg-slate-100 text-slate-700',
-    amber: 'bg-amber-50 text-amber-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    indigo: 'bg-indigo-50 text-indigo-600',
-    rose: 'bg-rose-50 text-rose-600',
-  }[accent];
-
   return (
-    <div className="stat-card rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-          <p className="text-3xl font-extrabold text-slate-900 font-display mt-2 leading-none">{value}</p>
-          {subtitle && <p className="text-xs text-slate-500 mt-2">{subtitle}</p>}
-        </div>
+    <div className={`stat-index-tile stat-index-tile--${accent}`}>
+      <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#141311]/12">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4741]">
+          {label}
+        </p>
         {Icon && (
-          <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${accents}`}>
-            <Icon className="h-5 w-5" />
+          <div className="stat-index-icon shrink-0">
+            <Icon className="h-3.5 w-3.5" />
           </div>
         )}
       </div>
+
+      <p className="stat-index-value mt-4">{value}</p>
+
+      {subtitle && (
+        <p className="font-mono text-[10px] text-[#78736A] mt-2.5 leading-snug tracking-wide">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }

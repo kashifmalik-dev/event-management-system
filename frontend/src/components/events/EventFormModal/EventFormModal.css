@@ -1,8 +1,29 @@
-/* EventFormModal component styles */
+/* EventFormModal — Production specification sheet */
+.event-form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4A4741;
+  margin-bottom: 0.4rem;
+}
+
 .event-form-cover-option {
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .event-form-cover-option:hover {
-  transform: scale(1.03);
+  transform: translateY(-2px);
+  border-color: rgba(20, 19, 17, 0.45);
+}
+
+.event-form-cover-option--selected {
+  border-color: #D9381E;
+  box-shadow: 3px 3px 0 #141311;
 }

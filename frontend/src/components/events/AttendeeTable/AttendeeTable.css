@@ -1,9 +1,54 @@
-/* AttendeeTable component styles */
-.attendee-table-wrapper {
+/* AttendeeTable — Editorial Ledger */
+.ledger-shell {
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  border-top: 3px solid #141311;
+  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+  overflow: hidden;
+}
+
+.ledger-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.attendee-table tbody tr {
-  transition: background-color 0.15s ease;
+.ledger-table thead tr {
+  background-color: #EFECE6;
+  border-bottom: 1px solid #141311;
+}
+
+.ledger-table th {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #4A4741;
+  padding: 0.85rem 1.1rem;
+  white-space: nowrap;
+}
+
+.ledger-table tbody tr {
+  border-bottom: 1px solid rgba(20, 19, 17, 0.1);
+  transition: background-color 0.14s ease;
+}
+
+.ledger-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.ledger-table tbody tr:hover {
+  background-color: #EFECE6;
+}
+
+.ledger-ticket-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.55rem;
+  background-color: #141311;
+  color: #FAF9F6;
+  border-radius: 1px;
+  display: inline-block;
 }

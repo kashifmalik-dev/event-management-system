@@ -89,26 +89,25 @@ export default function EventDetailsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+      <div className="min-h-screen flex flex-col">
         <Navbar />
-        <LoadingSpinner label="Loading event details..." />
+        <LoadingSpinner label="Opening event dossier..." />
       </div>
     );
   }
 
   if (error || !event) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+      <div className="min-h-screen flex flex-col">
         <Navbar />
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <div className="rounded-2xl bg-white border border-slate-200 p-10 shadow-sm">
-            <AlertTriangle className="h-10 w-10 text-amber-500 mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-slate-900 font-display">{error || 'Event not found'}</h2>
-            <Link
-              to="/"
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B1120] text-white text-sm font-semibold hover:bg-slate-800 transition"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to Events
+        <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+          <div className="bg-[#FAF9F6] border-2 border-[#141311] shadow-[6px_6px_0_#141311] p-10">
+            <AlertTriangle className="h-9 w-9 text-[#D9381E] mx-auto mb-3" />
+            <h2 className="font-display text-2xl font-bold text-[#141311]">
+              {error || 'Programme not found'}
+            </h2>
+            <Link to="/" className="ev-btn-primary mt-6 inline-flex items-center gap-2 px-5 py-3">
+              <ArrowLeft className="h-4 w-4" /> Return to Index
             </Link>
           </div>
         </div>
@@ -125,192 +124,224 @@ export default function EventDetailsPage() {
   const isOwnerOrAdmin = user && (user.role === 'admin' || user.id === event.organizer_id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      {/* Hero Banner */}
-      <section className="relative bg-[#0B1120] text-white overflow-hidden">
+      {/* Broadsheet Hero */}
+      <section className="dossier-hero relative overflow-hidden">
         <img
           src={event.image_url || '/images/event-technology.jpg'}
           alt={event.title}
           onError={(e) => {
             e.currentTarget.src = '/images/event-technology.jpg';
           }}
-          className="event-details-hero-img absolute inset-0 w-full h-full object-cover opacity-50"
+          className="dossier-hero-img absolute inset-0 w-full h-full opacity-45"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/65 to-[#0B1120]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141311] via-[#141311]/70 to-[#141311]/35" />
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 hover:text-white mb-6 transition"
+            className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#FAF9F6]/75 hover:text-[#D9381E] mb-6 transition"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to all events
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to Registry
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-semibold border border-white/20">
+            <span className="px-2.5 py-1 bg-[#D9381E] text-[#FAF9F6] font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
               {event.category_name}
             </span>
             <StatusBadge status={event.status} />
-            {isConfirmed && <StatusBadge status="confirmed" label="You're Registered" />}
+            {isConfirmed && <StatusBadge status="confirmed" label="Pass Issued" />}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight max-w-3xl leading-tight">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-[1.04]">
             {event.title}
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-white/90 font-medium">
-            <span className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-amber-400" />
-              {formatDate(event.event_date)}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-amber-400" />
-              {formatTime(event.start_time)} – {formatTime(event.end_time)}
-            </span>
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-amber-400" />
-              {event.location}
-            </span>
-          </div>
+          <p className="font-mono text-xs text-[#FAF9F6]/75 mt-5 uppercase tracking-[0.12em]">
+            Dossier #{String(event.id).padStart(3, '0')} · Curated by {event.organizer_name}
+          </p>
         </div>
       </section>
 
-      {/* Main Content */}
+      {/* Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Details */}
+        {/* Left Dossier Body */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-            <h2 className="text-xl font-bold font-display text-slate-900 mb-3">About This Event</h2>
-            <p className="text-slate-600 leading-relaxed whitespace-pre-line">{event.description}</p>
+          {/* 4-Column Metadata Ledger */}
+          <div className="dossier-meta-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#141311]/18">
+            <div className="p-4">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A] flex items-center gap-1">
+                <Calendar className="h-3 w-3 text-[#D9381E]" /> Date
+              </p>
+              <p className="text-xs font-bold text-[#141311] mt-1.5">{formatDate(event.event_date)}</p>
+            </div>
+            <div className="p-4">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A] flex items-center gap-1">
+                <Clock className="h-3 w-3 text-[#D9381E]" /> Schedule
+              </p>
+              <p className="font-mono text-[11px] font-bold text-[#141311] mt-1.5 tabular-nums">
+                {formatTime(event.start_time)} – {formatTime(event.end_time)}
+              </p>
+            </div>
+            <div className="p-4">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A] flex items-center gap-1">
+                <MapPin className="h-3 w-3 text-[#D9381E]" /> Venue
+              </p>
+              <p className="text-xs font-bold text-[#141311] mt-1.5 truncate">{event.location}</p>
+            </div>
+            <div className="p-4">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A]">
+                Curator
+              </p>
+              <p className="text-xs font-bold text-[#141311] mt-1.5 truncate">{event.organizer_name}</p>
+            </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="bg-[#FAF9F6] border border-[#141311] p-6 sm:p-8">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D9381E] pb-3 mb-4 border-b border-[#141311]/15">
+              Programme Brief
+            </p>
+            <p className="text-[#141311]/85 text-base leading-[1.75] whitespace-pre-line">
+              {event.description}
+            </p>
+          </div>
+
+          <div className="bg-[#FAF9F6] border border-[#141311] p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Venue & Access</p>
-              <p className="text-base font-bold text-slate-900">{event.location}</p>
-              <p className="text-xs text-slate-500 mt-1">Arrive 15 minutes early for smooth check-in.</p>
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#78736A] mb-1">
+                Entry Protocol
+              </p>
+              <p className="text-sm font-bold text-[#141311]">{event.location}</p>
+              <p className="text-xs text-[#4A4741] mt-1">
+                Arrive 15 minutes early with your issued Ticket ID (<span className="font-mono">EVT-XXXXX</span>).
+              </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Organized By</p>
-              <p className="text-base font-bold text-slate-900">{event.organizer_name}</p>
-              <p className="text-xs text-slate-500 mt-1">{event.organizer_email}</p>
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#78736A] mb-1">
+                Organizer Contact
+              </p>
+              <p className="text-sm font-bold text-[#141311]">{event.organizer_name}</p>
+              <p className="font-mono text-xs text-[#4A4741] mt-1">{event.organizer_email}</p>
             </div>
           </div>
         </div>
 
-        {/* Right Sticky Registration Panel */}
+        {/* Right Box-Office Stub */}
         <aside className="lg:col-span-1">
-          <div className="event-details-register-panel sticky top-24 rounded-2xl bg-white border border-slate-200/80 p-6 shadow-md space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Seat Availability
+          <div className="dossier-ticket-stub sticky top-24 p-6 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#141311]/15">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#141311]">
+                Box Office
               </span>
-              <span className={`text-sm font-bold ${isFull ? 'text-rose-600' : 'text-emerald-700'}`}>
-                {isFull ? 'Sold Out' : `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} left`}
+              <span className={`font-mono text-xs font-bold uppercase ${isFull ? 'text-[#8B1E2E]' : 'text-[#174E3C]'}`}>
+                {isFull ? 'Sold Out' : `${seatsLeft} Open`}
               </span>
             </div>
 
             <div>
-              <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    isFull ? 'bg-rose-500' : fillPct >= 75 ? 'bg-amber-500' : 'bg-emerald-500'
-                  }`}
-                  style={{ width: `${fillPct}%` }}
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between text-xs text-slate-500 font-medium">
-                <span className="flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5" /> {registered} registered
+              <div className="flex items-baseline justify-between mb-2 tabular-nums">
+                <span className="font-display text-3xl font-bold text-[#141311]">
+                  {registered}
+                  <span className="text-lg font-normal text-[#78736A]">/{capacity}</span>
                 </span>
-                <span>Capacity: {capacity}</span>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4741] flex items-center gap-1">
+                  <Users className="h-3.5 w-3.5 text-[#D9381E]" /> {fillPct}% Filled
+                </span>
+              </div>
+              <div className="h-2 w-full bg-[#141311]/12 overflow-hidden">
+                <div
+                  className="h-full transition-all duration-500"
+                  style={{
+                    width: `${fillPct}%`,
+                    backgroundColor: isFull ? '#8B1E2E' : fillPct >= 75 ? '#D9381E' : '#174E3C',
+                  }}
+                />
               </div>
             </div>
 
-            {/* Action Area by Role & State */}
+            {/* Action Area */}
             {isOwnerOrAdmin ? (
-              <div className="space-y-3 pt-2">
-                <div className="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5 flex items-start gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
-                  <p className="text-xs text-indigo-800 leading-relaxed font-medium">
-                    You manage this event. {event.checked_in_count || 0} of {registered} attendees have checked in.
+              <div className="space-y-3 pt-2 border-t border-dashed border-[#141311]/30">
+                <div className="bg-[#EFECE6] border border-[#141311]/20 p-3.5 flex items-start gap-2.5">
+                  <ShieldCheck className="h-4 w-4 text-[#141311] shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#4A4741] leading-relaxed">
+                    You manage this programme. <strong className="font-mono text-[#141311]">{event.checked_in_count || 0}/{registered}</strong> attendees checked in.
                   </p>
                 </div>
                 <Link
                   to={`/organizer/events/${event.id}/attendees`}
-                  className="w-full py-3 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition"
+                  className="ev-btn-primary w-full py-3 flex items-center justify-center gap-2"
                 >
                   <UserCheck className="h-4 w-4" />
-                  Manage Attendees & Check-In
+                  Open Check-In Desk
                 </Link>
               </div>
             ) : isConfirmed ? (
-              <div className="space-y-3 pt-2">
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
-                  <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+              <div className="space-y-3 pt-2 border-t border-dashed border-[#141311]/30">
+                <div className="bg-[#174E3C]/10 border border-[#174E3C]/45 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#174E3C] font-mono text-xs font-bold uppercase tracking-wider">
                     <CheckCircle2 className="h-4 w-4" />
-                    Registration Confirmed
+                    Seat Confirmed
                   </div>
-                  <p className="text-xs text-emerald-800 font-semibold">
-                    Ticket ID:{' '}
-                    <span className="font-mono bg-white px-2 py-0.5 rounded border border-emerald-200">
-                      {event.my_ticket_id || formatTicketId(event.my_registration_id)}
-                    </span>
+                  <p className="font-mono text-sm font-bold text-[#141311] tracking-wider bg-[#FAF9F6] border border-[#141311] px-2.5 py-1 inline-block">
+                    {event.my_ticket_id || formatTicketId(event.my_registration_id)}
                   </p>
-                  <p className="text-xs text-emerald-700">
-                    Booked on {formatDateTime(event.my_registration_date)}
+                  <p className="font-mono text-[10px] text-[#4A4741]">
+                    Issued {formatDateTime(event.my_registration_date)}
                   </p>
                   {event.my_checked_in && (
-                    <p className="text-xs font-semibold text-indigo-700 pt-1">
-                      Checked in on {formatDateTime(event.my_check_in_time)}
+                    <p className="font-mono text-[10px] font-bold text-[#174E3C] pt-1">
+                      ● CHECKED IN · {formatDateTime(event.my_check_in_time)}
                     </p>
                   )}
                 </div>
 
                 <button
                   onClick={() => setTicketOpen(true)}
-                  className="w-full py-2.5 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition"
+                  className="ev-btn-primary w-full py-3 flex items-center justify-center gap-2"
                 >
-                  <Ticket className="h-4 w-4 text-amber-400" />
-                  View Ticket Pass
+                  <Ticket className="h-4 w-4 text-[#D9381E]" />
+                  Open Admission Pass
                 </button>
 
                 {event.status !== 'cancelled' && (
                   <button
                     onClick={() => setConfirmCancelOpen(true)}
-                    className="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold transition"
+                    className="w-full py-2.5 border border-[#8B1E2E] text-[#8B1E2E] hover:bg-[#8B1E2E] hover:text-[#FAF9F6] font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors"
                   >
-                    Cancel Registration
+                    Void Registration
                   </button>
                 )}
               </div>
             ) : user && user.role !== 'attendee' ? (
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
-                Signed in as <strong>{user.role}</strong>. Event registration is available for attendee accounts.
+              <div className="border-t border-dashed border-[#141311]/30 pt-3">
+                <p className="font-mono text-[11px] text-[#4A4741] leading-relaxed">
+                  Signed in as <strong>{user.role.toUpperCase()}</strong>. Pass reservations require an attendee account.
+                </p>
               </div>
             ) : (
-              <div className="space-y-2.5 pt-2">
+              <div className="space-y-3 pt-2 border-t border-dashed border-[#141311]/30">
                 {event.my_registration_status === 'cancelled' && (
-                  <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                    Your previous booking was cancelled. You can re-register if seats are open.
+                  <p className="font-mono text-[10px] text-[#8C5B0B] bg-[#A97014]/12 border border-[#A97014]/45 px-3 py-2">
+                    Previous pass was cancelled. Re-booking allowed while seats remain open.
                   </p>
                 )}
                 <button
                   onClick={handleRegister}
                   disabled={actionBusy || isFull || event.status !== 'published'}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm font-bold shadow-lg shadow-amber-900/10 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="ev-btn-accent w-full py-3.5 disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   {actionBusy
-                    ? 'Reserving seat...'
+                    ? 'Issuing Pass...'
                     : !user
-                    ? 'Sign In to Register'
+                    ? 'Sign In to Reserve →'
                     : event.status !== 'published'
-                    ? 'Registration Closed'
+                    ? 'Booking Closed'
                     : isFull
-                    ? 'Event Full'
-                    : 'Register Now'}
+                    ? 'Sold Out'
+                    : 'Reserve Seat & Get Ticket →'}
                 </button>
               </div>
             )}
@@ -322,9 +353,9 @@ export default function EventDetailsPage() {
         isOpen={confirmCancelOpen}
         onClose={() => setConfirmCancelOpen(false)}
         onConfirm={handleCancelBooking}
-        title="Cancel Registration?"
-        message={`Are you sure you want to cancel your registration for "${event.title}"? Your seat will be released immediately.`}
-        confirmText="Yes, Cancel Booking"
+        title="Void Registration?"
+        message={`Cancel your reservation for "${event.title}"? Your seat will immediately return to the public pool.`}
+        confirmText="Void Pass"
         loading={actionBusy}
       />
 

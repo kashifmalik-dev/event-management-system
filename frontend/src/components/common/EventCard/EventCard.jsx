@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, Clock, Users, ArrowRight } from 'lucide-react';
+import { MapPin, Clock, ArrowUpRight } from 'lucide-react';
 import { formatShortDate, formatTime } from '../../../utils/formatters';
 import StatusBadge from '../StatusBadge/StatusBadge';
 import './EventCard.css';
@@ -14,87 +14,85 @@ export default function EventCard({ event }) {
   const isRegistered = event.my_registration_status === 'confirmed';
 
   return (
-    <Link
-      to={`/events/${event.id}`}
-      className="event-card group flex flex-col rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-    >
-      {/* Image */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+    <Link to={`/events/${event.id}`} className="poster-card group">
+      {/* Exhibition Image Frame */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141311] border-b border-[#141311]">
         <img
           src={event.image_url || '/images/event-technology.jpg'}
           alt={event.title}
           onError={(e) => {
             e.currentTarget.src = '/images/event-technology.jpg';
           }}
-          className="event-card-image h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="poster-card-img h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/75 via-transparent to-transparent" />
 
-        {/* Date pill */}
-        <div className="absolute top-3 left-3 rounded-xl bg-white/95 backdrop-blur-sm px-2.5 py-1.5 text-center shadow-md leading-none">
-          <p className="text-[10px] font-bold tracking-wider text-amber-700">{month}</p>
-          <p className="text-lg font-extrabold font-display text-slate-900 mt-0.5">{day}</p>
+        {/* Corner Date Stub */}
+        <div className="poster-date-stub transition-colors">
+          <p className="font-mono text-[9px] font-bold tracking-[0.18em] opacity-85">{month}</p>
+          <p className="font-display text-2xl font-bold mt-0.5 tabular-nums">{day}</p>
         </div>
 
-        {/* Category + Registered */}
+        {/* Category Tag */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5">
           {isRegistered && <StatusBadge status="confirmed" label="Booked" />}
-          <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm text-white text-xs font-semibold border border-white/15">
+          <span className="px-2 py-1 bg-[#FAF9F6] text-[#141311] border border-[#141311] font-mono text-[9px] font-bold uppercase tracking-[0.12em]">
             {event.category_name}
           </span>
         </div>
 
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white/90 text-xs font-medium">
-          <span className="flex items-center gap-1 truncate">
-            <Clock className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[#FAF9F6] font-mono text-[10px]">
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-3 w-3 text-[#D9381E]" />
             {formatTime(event.start_time)}
           </span>
-          <span className="truncate opacity-85">by {event.organizer_name}</span>
+          <span className="truncate opacity-80 uppercase tracking-wider">
+            {event.organizer_name}
+          </span>
         </div>
       </div>
 
-      {/* Body */}
+      {/* Editorial Body */}
       <div className="flex-1 flex flex-col p-5">
-        <h3 className="text-lg font-bold font-display text-slate-900 group-hover:text-indigo-700 transition-colors line-clamp-1">
+        <h3 className="font-display text-xl font-bold text-[#141311] leading-snug group-hover:text-[#D9381E] transition-colors line-clamp-2">
           {event.title}
         </h3>
-        <p className="text-sm text-slate-500 mt-1.5 line-clamp-2 leading-relaxed flex-1">
+        <p className="text-xs text-[#4A4741] mt-2 line-clamp-2 leading-relaxed flex-1">
           {event.description}
         </p>
 
-        <div className="mt-4 flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-          <MapPin className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+        <div className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-[#4A4741]">
+          <MapPin className="h-3.5 w-3.5 text-[#D9381E] shrink-0" />
           <span className="truncate">{event.location}</span>
         </div>
 
-        {/* Capacity Meter */}
-        <div className="mt-4 pt-4 border-t border-slate-100">
-          <div className="flex items-center justify-between text-xs mb-1.5">
-            <span className="flex items-center gap-1 text-slate-600 font-medium">
-              <Users className="h-3.5 w-3.5" />
-              {registered} / {capacity} registered
+        {/* Perforated Stub Footer */}
+        <div className="poster-perforation mt-4 pt-3.5">
+          <div className="flex items-center justify-between font-mono text-[10px] mb-1.5 tabular-nums">
+            <span className="text-[#4A4741] font-semibold">
+              {registered}/{capacity} SEATS
             </span>
-            <span className={`font-semibold ${isFull ? 'text-rose-600' : 'text-emerald-700'}`}>
-              {isFull ? 'Full' : `${seatsLeft} left`}
+            <span className={`font-bold uppercase tracking-wider ${isFull ? 'text-[#8B1E2E]' : 'text-[#174E3C]'}`}>
+              {isFull ? 'SOLD OUT' : `${seatsLeft} OPEN`}
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div className="poster-meter-track">
             <div
-              className={`event-card-progress h-full rounded-full transition-all duration-500 ${
-                isFull ? 'bg-rose-500' : fillPct >= 75 ? 'bg-amber-500' : 'bg-emerald-500'
-              }`}
-              style={{ width: `${fillPct}%` }}
+              className="poster-meter-fill"
+              style={{
+                width: `${fillPct}%`,
+                backgroundColor: isFull ? '#8B1E2E' : fillPct >= 75 ? '#D9381E' : '#174E3C',
+              }}
             />
           </div>
 
           <div className="mt-3.5 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-400">
-              <Calendar className="h-3.5 w-3.5" />
-              {event.status === 'published' ? 'Open for registration' : event.status}
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#78736A]">
+              {event.status === 'published' ? '● Live Booking' : event.status}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
-              View Details
-              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#141311] group-hover:text-[#D9381E] inline-flex items-center gap-1 transition-colors">
+              View Dossier
+              <ArrowUpRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
           </div>
         </div>

@@ -82,7 +82,7 @@ export default function AttendeeDashboard() {
     },
     { key: 'previous', label: 'Previous Events', icon: History },
     { key: 'cancelled', label: 'Cancelled', icon: XCircle },
-    { key: 'browse', label: 'Browse Events', icon: Compass, to: '/' },
+    { key: 'browse', label: 'Browse Index', icon: Compass, to: '/' },
   ];
 
   const stats = dashboard?.stats || {};
@@ -92,149 +92,154 @@ export default function AttendeeDashboard() {
       item.registration_status === 'confirmed' &&
       item.event_status !== 'cancelled' &&
       item.event_status !== 'completed';
+    const ticketCode = item.ticket_id || formatTicketId(item.registration_id);
 
     return (
-      <div
-        key={item.registration_id}
-        className="attendee-booking-card flex flex-col sm:flex-row rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition"
-      >
-        <div className="sm:w-48 h-40 sm:h-auto shrink-0 bg-slate-900 relative overflow-hidden">
+      <div key={item.registration_id} className="passbook-card overflow-hidden">
+        <div className="sm:w-44 h-36 sm:h-auto shrink-0 bg-[#141311] relative overflow-hidden sm:border-r border-[#141311]">
           <img
             src={item.image_url || '/images/event-technology.jpg'}
             alt={item.title}
             onError={(e) => {
               e.currentTarget.src = '/images/event-technology.jpg';
             }}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-90"
           />
-          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/75 text-white text-[10px] font-semibold">
+          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FAF9F6] text-[#141311] border border-[#141311] font-mono text-[9px] font-bold uppercase tracking-[0.12em]">
             {item.category_name}
           </span>
         </div>
 
         <div className="flex-1 p-5 flex flex-col justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <StatusBadge status={item.registration_status} />
-                {item.checked_in && <StatusBadge status="checked_in" />}
-                {item.event_status === 'cancelled' && (
-                  <StatusBadge status="cancelled" label="Event Cancelled" />
-                )}
-              </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 font-mono text-xs font-bold text-amber-800">
-                <Ticket className="h-3 w-3" />
-                {item.ticket_id || formatTicketId(item.registration_id)}
-              </span>
+            <div className="flex flex-wrap items-center gap-1.5 mb-2">
+              <StatusBadge status={item.registration_status} />
+              {item.checked_in && <StatusBadge status="checked_in" />}
+              {item.event_status === 'cancelled' && (
+                <StatusBadge status="cancelled" label="Event Cancelled" />
+              )}
             </div>
 
             <Link
               to={`/events/${item.event_id}`}
-              className="text-lg font-bold font-display text-slate-900 hover:text-indigo-700 transition"
+              className="font-display text-xl font-bold text-[#141311] hover:text-[#D9381E] transition"
             >
               {item.title}
             </Link>
 
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600 font-medium">
-              <span className="flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5 text-amber-600" />
+            <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11px] text-[#4A4741]">
+              <span className="flex items-center gap-1.5 tabular-nums">
+                <Clock className="h-3.5 w-3.5 text-[#D9381E]" />
                 {formatDate(item.event_date)} · {formatTime(item.start_time)}
               </span>
-              <span className="flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-amber-600" />
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#D9381E]" />
                 {item.location}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-            <span className="text-xs text-slate-500">Organized by {item.organizer_name}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#141311]/12">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#78736A]">
+              Curator: {item.organizer_name}
+            </span>
             <div className="flex flex-wrap items-center gap-2">
-              {item.registration_status === 'confirmed' && (
-                <button
-                  onClick={() => setSelectedTicket(item)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B1120] hover:bg-slate-800 text-white text-xs font-semibold transition"
-                >
-                  <Ticket className="h-3.5 w-3.5 text-amber-400" />
-                  View Ticket
-                </button>
-              )}
               <Link
                 to={`/events/${item.event_id}`}
-                className="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                className="ev-btn-ghost px-3 py-1.5 text-[10px]"
               >
-                View Details
+                Dossier
               </Link>
               {canCancel && (
                 <button
                   onClick={() => setCancelTarget(item)}
-                  className="px-3.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition"
+                  className="px-3 py-1.5 border border-[#8B1E2E] text-[#8B1E2E] hover:bg-[#8B1E2E] hover:text-[#FAF9F6] font-mono text-[10px] font-bold uppercase tracking-wider transition-colors"
                 >
-                  Cancel Booking
+                  Void
                 </button>
               )}
             </div>
           </div>
+        </div>
+
+        {/* Carbon Tear-Off Ticket Stub */}
+        <div className="passbook-stub">
+          <span className="font-mono text-[8px] font-bold uppercase tracking-[0.22em] text-[#D9381E]">
+            Ticket ID
+          </span>
+          <span className="font-mono text-sm font-bold tracking-[0.1em] text-[#FAF9F6]">
+            {ticketCode}
+          </span>
+          {item.registration_status === 'confirmed' ? (
+            <button
+              onClick={() => setSelectedTicket(item)}
+              className="mt-1.5 w-full py-2 px-3 bg-[#FAF9F6] text-[#141311] hover:bg-[#D9381E] hover:text-[#FAF9F6] font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <Ticket className="h-3 w-3" />
+              Open Pass
+            </button>
+          ) : (
+            <span className="font-mono text-[9px] uppercase tracking-widest text-[#FAF9F6]/45 mt-1">
+              Inactive
+            </span>
+          )}
         </div>
       </div>
     );
   };
 
   const tabTitles = {
-    overview: 'My Dashboard',
-    upcoming: 'Upcoming Bookings',
+    overview: 'My Passbook',
+    upcoming: 'Upcoming Tickets',
     previous: 'Previous Events',
-    cancelled: 'Cancelled Bookings',
+    cancelled: 'Cancelled Passes',
   };
 
   return (
     <SidebarLayout
       title={tabTitles[activeTab]}
-      subtitle="Track your event registrations, schedules, and check-in status."
+      subtitle="Track your reservations, admission Ticket IDs, and check-in history."
       navItems={navItems}
       activeKey={activeTab}
       onSelect={setActiveTab}
       headerAction={
-        <Link
-          to="/"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-sm font-semibold transition shadow-sm"
-        >
+        <Link to="/" className="ev-btn-primary px-4 py-2.5 inline-flex items-center justify-center gap-2">
           <Compass className="h-4 w-4" />
-          Browse Events
+          Browse Index
         </Link>
       }
     >
       {loading && !dashboard ? (
-        <LoadingSpinner label="Loading your dashboard..." />
+        <LoadingSpinner label="Opening passbook..." />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-9">
           {activeTab === 'overview' && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard
                 label="Upcoming"
                 value={stats.upcoming_count || 0}
-                subtitle="Active bookings ahead"
+                subtitle="ACTIVE PASSES AHEAD"
                 icon={CalendarCheck}
                 accent="amber"
               />
               <StatCard
-                label="Total Confirmed"
+                label="Confirmed"
                 value={stats.total_confirmed || 0}
-                subtitle="All confirmed seats"
+                subtitle="TOTAL BOOKED SEATS"
                 icon={Ticket}
                 accent="indigo"
               />
               <StatCard
                 label="Checked In"
                 value={stats.checked_in_count || 0}
-                subtitle="Events attended"
+                subtitle="VERIFIED ARRIVALS"
                 icon={CheckCircle2}
                 accent="emerald"
               />
               <StatCard
-                label="Cancelled"
+                label="Voided"
                 value={stats.cancelled_count || 0}
-                subtitle="Released bookings"
+                subtitle="RELEASED BOOKINGS"
                 icon={XCircle}
                 accent="rose"
               />
@@ -242,32 +247,29 @@ export default function AttendeeDashboard() {
           )}
 
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold font-display text-slate-900">
-                {activeTab === 'overview' ? 'All Your Bookings' : tabTitles[activeTab]}
+            <div className="flex items-center justify-between pb-3 mb-5 border-b border-[#141311]/25">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#141311]">
+                {activeTab === 'overview' ? 'All Issued Passes' : tabTitles[activeTab]}
               </h2>
-              <span className="text-xs font-semibold text-slate-500">
-                {bookings.length} record{bookings.length === 1 ? '' : 's'}
+              <span className="font-mono text-[11px] font-semibold text-[#78736A] tabular-nums">
+                {String(bookings.length).padStart(2, '0')} RECORD{bookings.length === 1 ? '' : 'S'}
               </span>
             </div>
 
             {loading ? (
-              <LoadingSpinner label="Loading bookings..." />
+              <LoadingSpinner label="Fetching passes..." />
             ) : bookings.length === 0 ? (
               <EmptyState
-                title="No bookings here yet"
-                description="Explore upcoming published events and reserve your seat in one click."
+                title="Your passbook is empty"
+                description="Browse published programmes and reserve your seat to receive an instant Ticket ID."
                 action={
-                  <Link
-                    to="/"
-                    className="px-4 py-2 rounded-xl bg-[#0B1120] text-white text-sm font-semibold hover:bg-slate-800 transition"
-                  >
-                    Explore Events
+                  <Link to="/" className="ev-btn-primary px-5 py-2.5 inline-block">
+                    Explore Programmes
                   </Link>
                 }
               />
             ) : (
-              <div className="space-y-4">{bookings.map(renderBookingCard)}</div>
+              <div className="space-y-5">{bookings.map(renderBookingCard)}</div>
             )}
           </div>
         </div>
@@ -277,9 +279,9 @@ export default function AttendeeDashboard() {
         isOpen={Boolean(cancelTarget)}
         onClose={() => setCancelTarget(null)}
         onConfirm={handleCancel}
-        title="Cancel Booking?"
-        message={`Are you sure you want to cancel your registration for "${cancelTarget?.title}"?`}
-        confirmText="Yes, Cancel"
+        title="Void Booking?"
+        message={`Cancel your reservation for "${cancelTarget?.title}"? Your seat will be released immediately.`}
+        confirmText="Void Pass"
         loading={cancelling}
       />
 

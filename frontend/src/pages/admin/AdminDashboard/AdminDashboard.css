@@ -1,9 +1,60 @@
-/* AdminDashboard styles */
-.admin-chart-bar {
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+/* AdminDashboard — Editorial Command Ledger */
+.admin-chart-track {
+  height: 10px;
+  background-color: #EFECE6;
+  border: 1px solid rgba(20, 19, 17, 0.25);
+  overflow: hidden;
 }
 
-.admin-table-wrapper {
+.admin-chart-bar {
+  height: 100%;
+  background-color: #141311;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.admin-chart-row:hover .admin-chart-bar {
+  background-color: #D9381E;
+}
+
+.admin-ledger-panel {
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  border-top: 3px solid #141311;
+  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+  overflow: hidden;
+}
+
+.admin-ledger-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+.admin-timeline-rail {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.admin-timeline-rail::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(20, 19, 17, 0.25);
+}
+
+.admin-timeline-node {
+  position: relative;
+}
+
+.admin-timeline-node::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.45rem;
+  width: 11px;
+  height: 11px;
+  background-color: #FAF9F6;
+  border: 2px solid #D9381E;
 }

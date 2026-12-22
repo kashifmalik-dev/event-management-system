@@ -1,8 +1,52 @@
-/* StatCard component styles */
-.stat-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* StatCard — Swiss Data Index Tiles */
+.stat-index-tile {
+  position: relative;
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  border-radius: 2px;
+  padding: 1.25rem 1.25rem 1.15rem;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.stat-card:hover {
-  transform: translateY(-2px);
+.stat-index-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--tile-accent, #141311);
+}
+
+.stat-index-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #141311;
+}
+
+.stat-index-tile--amber { --tile-accent: #D9381E; }
+.stat-index-tile--emerald { --tile-accent: #174E3C; }
+.stat-index-tile--indigo { --tile-accent: #141311; }
+.stat-index-tile--rose { --tile-accent: #8B1E2E; }
+.stat-index-tile--slate { --tile-accent: #78736A; }
+
+.stat-index-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #141311;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-index-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(20, 19, 17, 0.2);
+  color: var(--tile-accent, #141311);
+  background-color: #EFECE6;
 }

@@ -1,13 +1,81 @@
-/* HomePage styles */
-.home-hero-image {
+/* HomePage — Split Swiss Broadsheet Hero + Marquee Ticker */
+.editorial-hero {
+  background-color: #141311;
+  color: #FAF9F6;
+  border-bottom: 2px solid #141311;
+}
+
+.editorial-hero-photo {
   background-size: cover;
   background-position: center;
+  filter: contrast(1.06) saturate(0.9);
 }
 
-.home-category-strip {
+.editorial-vertical-tag {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.editorial-ticker {
+  background-color: #D9381E;
+  color: #FAF9F6;
+  border-top: 1px solid #141311;
+  border-bottom: 1px solid #141311;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.editorial-ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding: 0.55rem 0;
+  animation: ev-marquee 26s linear infinite;
+}
+
+.editorial-ticker:hover .editorial-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ev-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.category-index-strip {
   scrollbar-width: none;
+  border-bottom: 1px solid rgba(20, 19, 17, 0.2);
 }
 
-.home-category-strip::-webkit-scrollbar {
+.category-index-strip::-webkit-scrollbar {
   display: none;
+}
+
+.category-index-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4A4741;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.category-index-tab:hover {
+  color: #141311;
+}
+
+.category-index-tab--active {
+  color: #141311;
+  border-bottom-color: #D9381E;
+  font-weight: 700;
 }

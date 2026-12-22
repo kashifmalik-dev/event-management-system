@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { Check, AlertTriangle, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
 
@@ -14,7 +14,7 @@ export const ToastProvider = ({ children }) => {
     (message, type = 'success') => {
       const id = Date.now() + Math.random();
       setToasts((prev) => [...prev, { id, message, type }]);
-      setTimeout(() => dismiss(id), 4000);
+      setTimeout(() => dismiss(id), 4200);
     },
     [dismiss]
   );
@@ -28,38 +28,38 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
-          const styles = {
-            success: 'bg-[#0B1120] text-white border-emerald-500/40',
-            error: 'bg-[#0B1120] text-white border-rose-500/40',
-            info: 'bg-[#0B1120] text-white border-indigo-400/40',
+          const accent = {
+            success: { bar: 'bg-[#174E3C]', icon: Check, tag: 'OK' },
+            error: { bar: 'bg-[#D9381E]', icon: AlertTriangle, tag: 'ERR' },
+            info: { bar: 'bg-[#141311]', icon: Info, tag: 'NOTE' },
           }[t.type];
-          const Icon = {
-            success: CheckCircle2,
-            error: AlertCircle,
-            info: Info,
-          }[t.type];
-          const iconColor = {
-            success: 'text-emerald-400',
-            error: 'text-rose-400',
-            info: 'text-indigo-300',
-          }[t.type];
+          const Icon = accent.icon;
 
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl transition-all duration-300 ${styles}`}
+              className="pointer-events-auto flex items-stretch bg-[#141311] text-[#FAF9F6] border border-[#141311] shadow-[4px_4px_0_#D9381E] overflow-hidden"
             >
-              <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${iconColor}`} />
-              <p className="text-sm font-medium leading-snug flex-1">{t.message}</p>
-              <button
-                onClick={() => dismiss(t.id)}
-                className="text-white/50 hover:text-white transition-colors"
-                aria-label="Dismiss notification"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className={`w-10 shrink-0 ${accent.bar} flex flex-col items-center justify-center gap-0.5`}>
+                <Icon className="h-4 w-4 text-[#FAF9F6]" />
+              </div>
+              <div className="flex-1 px-3.5 py-3 flex items-start gap-2.5">
+                <div className="flex-1 min-w-0">
+                  <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#D9381E] block">
+                    {accent.tag} // DISPATCH
+                  </span>
+                  <p className="text-xs font-medium leading-snug text-[#FAF9F6] mt-0.5">{t.message}</p>
+                </div>
+                <button
+                  onClick={() => dismiss(t.id)}
+                  className="text-[#FAF9F6]/45 hover:text-[#D9381E] transition-colors shrink-0"
+                  aria-label="Dismiss notification"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           );
         })}

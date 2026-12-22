@@ -1,4 +1,5 @@
-/* ProtectedRoute component styles */
+/* ProtectedRoute wrapper */
 .protected-route-guard {
   min-height: 100vh;
+  background-color: #EFECE6;
 }

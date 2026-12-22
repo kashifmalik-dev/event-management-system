@@ -1,8 +1,32 @@
-/* ConfirmDialog component styles */
-.confirm-dialog-message {
-  line-height: 1.6;
+/* ConfirmDialog — Stark editorial action confirmation */
+.confirm-warning-strip {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid #D9381E;
+  background-color: rgba(217, 56, 30, 0.08);
+  color: #8B1E2E;
+  margin-bottom: 1rem;
 }
 
-.confirm-dialog-actions {
-  gap: 0.75rem;
+.confirm-btn-danger {
+  background-color: #8B1E2E;
+  color: #FAF9F6;
+  border: 1px solid #141311;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.confirm-btn-danger:hover:not(:disabled) {
+  background-color: #D9381E;
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #141311;
 }

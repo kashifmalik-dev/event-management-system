@@ -1,10 +1,36 @@
-/* LoadingSpinner component styles */
-.loading-spinner-ring {
-  animation: eventra-spin 0.8s linear infinite;
+/* LoadingSpinner — Rotating architectural diamond */
+.loader-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 3.5rem 1.5rem;
 }
 
-@keyframes eventra-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.loader-frame {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #141311;
+  animation: ev-square-turn 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.loader-frame::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  background-color: #D9381E;
+  animation: ev-square-pulse 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes ev-square-turn {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+  100% { transform: rotate(180deg); }
+}
+
+@keyframes ev-square-pulse {
+  0%, 100% { transform: scale(0.75); }
+  50% { transform: scale(1.1); }
 }

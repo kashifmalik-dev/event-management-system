@@ -12,20 +12,18 @@ export default function ConfirmDialog({
   tone = 'danger',
   loading = false,
 }) {
-  const btnStyle =
-    tone === 'danger'
-      ? 'bg-rose-600 hover:bg-rose-700 text-white'
-      : 'bg-[#0B1120] hover:bg-slate-800 text-white';
-
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="confirm-dialog-message text-sm text-slate-600 leading-relaxed">{message}</p>
-      <div className="confirm-dialog-actions mt-6 flex items-center justify-end gap-3">
+      {tone === 'danger' && (
+        <div className="confirm-warning-strip">Verification Required</div>
+      )}
+      <p className="text-sm text-[#4A4741] leading-relaxed">{message}</p>
+      <div className="mt-6 pt-4 border-t border-[#141311]/12 flex items-center justify-end gap-3">
         <button
           type="button"
           onClick={onClose}
           disabled={loading}
-          className="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+          className="ev-btn-ghost px-4 py-2.5 disabled:opacity-50"
         >
           {cancelText}
         </button>
@@ -33,7 +31,7 @@ export default function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors disabled:opacity-60 ${btnStyle}`}
+          className={`${tone === 'danger' ? 'confirm-btn-danger' : 'ev-btn-primary'} px-4 py-2.5 disabled:opacity-60`}
         >
           {loading ? 'Processing...' : confirmText}
         </button>

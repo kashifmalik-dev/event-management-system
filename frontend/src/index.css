@@ -1,43 +1,175 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0B1120;
-  --color-slate-ink: #0F172A;
-  --color-ivory: #F8F7F4;
-  --color-amber-glow: #D97706;
-  --color-indigo-brand: #4338CA;
+  --color-bone: #EFECE6;
+  --color-chalk: #FAF9F6;
+  --color-sand: #E4DFD5;
+  --color-carbon: #141311;
+  --color-ink-soft: #4A4741;
+  --color-ink-muted: #78736A;
+  --color-vermilion: #D9381E;
+  --color-vermilion-dark: #B52A13;
+  --color-spruce: #174E3C;
+  --color-ochre: #A97014;
+  --color-oxblood: #8B1E2E;
 }
 
 :root {
   color-scheme: light;
+  --ev-bone: #EFECE6;
+  --ev-chalk: #FAF9F6;
+  --ev-sand: #E4DFD5;
+  --ev-carbon: #141311;
+  --ev-rule: rgba(20, 19, 17, 0.16);
+  --ev-rule-strong: #141311;
+  --ev-vermilion: #D9381E;
+  --ev-vermilion-dark: #B52A13;
+  --ev-spruce: #174E3C;
+  --ev-ochre: #A97014;
+  --ev-oxblood: #8B1E2E;
+  --ev-ink-soft: #4A4741;
+  --ev-ink-muted: #78736A;
+  --ev-shadow-ink: 4px 4px 0 #141311;
+  --ev-shadow-vermilion: 4px 4px 0 #D9381E;
+}
+
+::selection {
+  background-color: #D9381E;
+  color: #FAF9F6;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #F8F7F4;
-  color: #0F172A;
+  background-color: var(--ev-bone);
+  background-image:
+    linear-gradient(to right, rgba(20, 19, 17, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 19, 17, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--ev-carbon);
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, .font-display {
+h1, h2, h3, .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
-/* Clean custom scrollbar */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Signature Editorial Utility Primitives */
+.ev-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ev-btn-primary {
+  background-color: var(--ev-carbon);
+  color: var(--ev-chalk);
+  border: 1px solid var(--ev-carbon);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease;
+}
+
+.ev-btn-primary:hover:not(:disabled) {
+  background-color: var(--ev-vermilion);
+  border-color: var(--ev-vermilion);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ev-carbon);
+}
+
+.ev-btn-primary:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.ev-btn-accent {
+  background-color: var(--ev-vermilion);
+  color: var(--ev-chalk);
+  border: 1px solid var(--ev-vermilion);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease;
+}
+
+.ev-btn-accent:hover:not(:disabled) {
+  background-color: var(--ev-vermilion-dark);
+  border-color: var(--ev-carbon);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ev-carbon);
+}
+
+.ev-btn-ghost {
+  background-color: var(--ev-chalk);
+  color: var(--ev-carbon);
+  border: 1px solid var(--ev-carbon);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ev-btn-ghost:hover:not(:disabled) {
+  background-color: var(--ev-carbon);
+  color: var(--ev-chalk);
+}
+
+.ev-input {
+  background-color: var(--ev-chalk);
+  border: 1px solid rgba(20, 19, 17, 0.28);
+  border-radius: 2px;
+  color: var(--ev-carbon);
+  font-family: var(--font-sans);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ev-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: var(--ev-carbon);
+  box-shadow: 3px 3px 0 var(--ev-vermilion);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--ev-bone);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.18);
-  border-radius: 9999px;
+  background: rgba(20, 19, 17, 0.35);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.32);
+  background: var(--ev-vermilion);
 }

@@ -89,35 +89,35 @@ export default function OrganizerEventManage() {
     stats.confirmed_count > 0 ? Math.round((stats.checked_in_count / stats.confirmed_count) * 100) : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-9 space-y-7">
+        <div className="gate-ops-header">
           <Link
             to={backPath}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 mb-3 transition"
+            className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4741] hover:text-[#D9381E] mb-3 transition"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Dashboard
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Console
           </Link>
           {event && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900">
+                  <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#141311] tracking-tight">
                     {event.title}
                   </h1>
                   <StatusBadge status={event.status} />
                 </div>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="font-mono text-xs text-[#4A4741] mt-2 tabular-nums">
                   {formatDate(event.event_date)} · {formatTime(event.start_time)} – {formatTime(event.end_time)} · {event.location}
                 </p>
               </div>
               <Link
                 to={`/events/${event.id}`}
-                className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-800 transition self-start"
+                className="ev-btn-ghost px-4 py-2.5 self-start"
               >
-                Public Event Page
+                Public Dossier →
               </Link>
             </div>
           )}
@@ -125,19 +125,25 @@ export default function OrganizerEventManage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Confirmed" value={stats.confirmed_count || 0} icon={Users} accent="indigo" />
+          <StatCard label="Confirmed" value={stats.confirmed_count || 0} subtitle="ACTIVE TICKETS" icon={Users} accent="indigo" />
           <StatCard
             label="Checked In"
             value={stats.checked_in_count || 0}
-            subtitle={`${checkInPct}% of confirmed`}
+            subtitle={`${checkInPct}% OF CONFIRMED`}
             icon={CheckCircle2}
             accent="emerald"
           />
-          <StatCard label="Seats Left" value={stats.available_seats ?? '—'} subtitle={`Capacity ${stats.capacity || 0}`} icon={Armchair} accent="amber" />
-          <StatCard label="Cancelled" value={stats.cancelled_count || 0} icon={XCircle} accent="rose" />
+          <StatCard
+            label="Open Seats"
+            value={stats.available_seats ?? '—'}
+            subtitle={`CAPACITY ${stats.capacity || 0}`}
+            icon={Armchair}
+            accent="amber"
+          />
+          <StatCard label="Voided" value={stats.cancelled_count || 0} subtitle="CANCELLED PASSES" icon={XCircle} accent="rose" />
         </div>
 
-        {/* Ticket ID Verification & Inline Seat Capacity Upgrade */}
+        {/* Ticket ID Verification & Inline Seat Upgrade */}
         {event && event.status !== 'cancelled' && (
           <TicketCheckInDesk
             lockedEventId={event.id}
@@ -147,22 +153,22 @@ export default function OrganizerEventManage() {
           />
         )}
 
-        {/* Filters */}
-        <div className="event-manage-filters rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="relative">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        {/* Hairline Filter Bar */}
+        <div className="gate-ops-filters grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#141311]/15">
+          <div className="relative flex items-center">
+            <Search className="h-3.5 w-3.5 text-[#D9381E] absolute left-3.5" />
             <input
               type="text"
               value={filters.search}
               onChange={(e) => setFilters((p) => ({ ...p, search: e.target.value }))}
               placeholder="Search attendee name or email..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full pl-10 pr-3 py-3 bg-transparent text-sm focus:outline-none focus:bg-white"
             />
           </div>
           <select
             value={filters.status}
             onChange={(e) => setFilters((p) => ({ ...p, status: e.target.value }))}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="px-4 py-3 bg-transparent font-mono text-xs font-semibold uppercase tracking-wider focus:outline-none focus:bg-white"
           >
             <option value="all">All Statuses</option>
             <option value="confirmed">Confirmed Only</option>
@@ -171,7 +177,7 @@ export default function OrganizerEventManage() {
           <select
             value={filters.checkedIn}
             onChange={(e) => setFilters((p) => ({ ...p, checkedIn: e.target.value }))}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="px-4 py-3 bg-transparent font-mono text-xs font-semibold uppercase tracking-wider focus:outline-none focus:bg-white"
           >
             <option value="all">All Check-In States</option>
             <option value="true">Checked In</option>
@@ -180,7 +186,7 @@ export default function OrganizerEventManage() {
         </div>
 
         {loading ? (
-          <LoadingSpinner label="Loading attendee list..." />
+          <LoadingSpinner label="Loading attendee ledger..." />
         ) : (
           <AttendeeTable
             attendees={attendees}
@@ -196,9 +202,9 @@ export default function OrganizerEventManage() {
         isOpen={Boolean(cancelTarget)}
         onClose={() => setCancelTarget(null)}
         onConfirm={handleCancelRegistration}
-        title="Cancel Attendee Registration?"
-        message={`Cancel ${cancelTarget?.attendee_name}'s booking? They will receive a notification and their seat will reopen.`}
-        confirmText="Yes, Cancel"
+        title="Void Attendee Pass?"
+        message={`Cancel ${cancelTarget?.attendee_name}'s booking? They will receive a dispatch and their seat will reopen.`}
+        confirmText="Void Pass"
         loading={busyId === cancelTarget?.registration_id}
       />
     </div>

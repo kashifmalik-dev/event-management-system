@@ -1,23 +1,53 @@
-/* TicketCheckInDesk styles */
-.checkin-desk-card {
-  background: linear-gradient(135deg, #0b1120 0%, #15213d 100%);
+/* TicketCheckInDesk — Carbon Box-Office Terminal */
+.gate-console {
+  background-color: #141311;
+  background-image:
+    linear-gradient(to right, rgba(250, 249, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 249, 246, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid #141311;
+  border-top: 4px solid #D9381E;
+  box-shadow: 6px 6px 0 rgba(20, 19, 17, 0.28);
 }
 
-.checkin-ticket-input {
-  letter-spacing: 0.08em;
+.gate-live-led {
+  width: 7px;
+  height: 7px;
+  background-color: #4ADE80;
+  animation: ev-led-blink 1.8s ease-in-out infinite;
 }
 
-.checkin-result-pop {
-  animation: checkin-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes ev-led-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
-@keyframes checkin-pop {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.gate-ticket-field {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  background-color: #FAF9F6;
+  color: #141311;
+  border: 2px solid #FAF9F6;
+}
+
+.gate-ticket-field:focus {
+  outline: none;
+  border-color: #D9381E;
+}
+
+.gate-receipt {
+  animation: ev-receipt-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left-width: 4px;
+}
+
+@keyframes ev-receipt-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.seat-upgrade-rail {
+  background-color: #FAF9F6;
+  border: 1px solid #141311;
+  border-left: 4px solid #174E3C;
+  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.12);
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Sparkles, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Navbar from '../../components/common/Navbar/Navbar';
 import EventCard from '../../components/common/EventCard/EventCard';
 import EventFilters from '../../components/events/EventFilters/EventFilters';
@@ -62,101 +62,151 @@ export default function HomePage() {
     setFilters({ search: '', category: 'all', date: '', location: '' });
   };
 
+  const tickerItems = [
+    'LIVE BOOKINGS OPEN',
+    'INSTANT TICKET ID PASS',
+    'TECHNOLOGY SUMMITS',
+    'QAWALI & ACOUSTIC NIGHTS',
+    'CHAMPIONSHIP ARENAS',
+    'FOOD PROMENADES',
+    'REAL-TIME CAPACITY CONTROL',
+  ];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F4]">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      {/* Editorial Hero Section */}
-      <section className="relative overflow-hidden bg-[#0B1120] text-white">
-        <div
-          className="home-hero-image absolute inset-0 bg-cover bg-center opacity-45"
-          style={{ backgroundImage: "url('/images/event-music.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0B1120]/75 to-[#0B1120]/45" />
+      {/* Asymmetric Split Editorial Hero */}
+      <section className="editorial-hero">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Typographic Masthead */}
+          <div className="lg:col-span-7 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 flex flex-col justify-between gap-10">
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-[2px] w-10 bg-[#D9381E]" />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#D9381E]">
+                  Curated Event Registry · Edition 2027
+                </span>
+              </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide mb-5">
-              <Sparkles className="h-3.5 w-3.5" />
-              Discover & Reserve Live Experiences
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.08]">
-              Unforgettable events, effortlessly managed.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-              Explore upcoming conferences, Qawali nights, workshops, sports tournaments, and cultural festivals. Reserve your seat in one click.
-            </p>
+              <h1 className="font-display text-4xl sm:text-6xl xl:text-[4.25rem] font-bold leading-[1.02] tracking-[-0.03em] text-[#FAF9F6]">
+                Extraordinary gatherings,{' '}
+                <span className="italic font-normal text-[#D9381E]">precision</span> booked.
+              </h1>
 
-            {/* Quick Hero Search */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <p className="mt-5 text-sm sm:text-base text-[#FAF9F6]/70 max-w-lg leading-relaxed">
+                From AI summits and Sufi nights to inter-university championships — reserve your seat, receive your Ticket ID, and walk straight through check-in.
+              </p>
+            </div>
+
+            {/* Box-Office Quick Search */}
+            <div className="flex flex-col sm:flex-row gap-3 max-w-xl">
               <div className="relative flex-1">
-                <Search className="h-4 w-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <Search className="h-4 w-4 text-[#D9381E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={filters.search}
                   onChange={(e) => handleFilterChange({ search: e.target.value })}
-                  placeholder="Search events by title, topic, or venue..."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-lg"
+                  placeholder="Find an event, speaker, or venue..."
+                  className="w-full pl-10 pr-4 py-3.5 bg-[#FAF9F6] text-[#141311] placeholder-[#78736A] text-sm font-medium border border-[#FAF9F6] focus:outline-none focus:border-[#D9381E]"
                 />
               </div>
               {user ? (
                 <Link
                   to={getDashboardPath()}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition shadow-lg whitespace-nowrap"
+                  className="ev-btn-accent px-5 py-3.5 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  My Dashboard
+                  Open Console
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
                 <Link
                   to="/auth"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition shadow-lg whitespace-nowrap"
+                  className="ev-btn-accent px-5 py-3.5 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  Get Started
-                  <ArrowRight className="h-4 w-4" />
+                  Reserve Pass
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               )}
             </div>
           </div>
+
+          {/* Right Editorial Photography Panel */}
+          <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[460px] border-t lg:border-t-0 lg:border-l border-[#FAF9F6]/15 overflow-hidden">
+            <div
+              className="editorial-hero-photo absolute inset-0"
+              style={{ backgroundImage: "url('/images/event-music.jpg')" }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141311] via-[#141311]/20 to-transparent" />
+            <div className="hidden lg:flex absolute top-6 right-4 items-center gap-2">
+              <span className="editorial-vertical-tag">Live Box Office · Group 08</span>
+            </div>
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 border-t border-[#FAF9F6]/30 pt-3">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#D9381E] font-bold">
+                  Published Now
+                </p>
+                <p className="font-display text-2xl font-bold text-[#FAF9F6] tabular-nums">
+                  {events.length} Events
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FAF9F6]/60">
+                  Categories
+                </p>
+                <p className="font-display text-2xl font-bold text-[#FAF9F6] tabular-nums">
+                  {categories.length} Curated
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Kinetic Ticker Tape */}
+        <div className="editorial-ticker" aria-hidden="true">
+          <div className="editorial-ticker-track font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
+            {[...tickerItems, ...tickerItems].map((item, idx) => (
+              <span key={idx} className="inline-flex items-center gap-10">
+                <span>{item}</span>
+                <span>◆</span>
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Main Discovery Section */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-7">
-        {/* Category Chips */}
-        <div className="home-category-strip flex items-center gap-2 overflow-x-auto pb-1">
+      {/* Main Exhibition Index */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        {/* Numbered Category Index Bar */}
+        <div className="category-index-strip flex items-center gap-1 overflow-x-auto">
           <button
             onClick={() => handleFilterChange({ category: 'all' })}
-            className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold transition border ${
-              filters.category === 'all'
-                ? 'bg-[#0B1120] text-white border-[#0B1120]'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
-            }`}
+            className={`category-index-tab ${filters.category === 'all' ? 'category-index-tab--active' : ''}`}
           >
-            All Categories
+            <span className="text-[#D9381E] mr-1.5">00</span>
+            All ({events.length})
           </button>
-          {categories.map((cat) => {
+          {categories.map((cat, idx) => {
             const active = String(filters.category) === String(cat.id);
             return (
               <button
                 key={cat.id}
                 onClick={() => handleFilterChange({ category: String(cat.id) })}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold transition border inline-flex items-center gap-1.5 ${
-                  active
-                    ? 'bg-[#0B1120] text-white border-[#0B1120]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
-                }`}
+                className={`category-index-tab ${active ? 'category-index-tab--active' : ''}`}
               >
+                <span className={`mr-1.5 ${active ? 'text-[#D9381E]' : 'text-[#78736A]'}`}>
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 {cat.name}
-                <span className={`text-[10px] ${active ? 'text-amber-400' : 'text-slate-400'}`}>
-                  {cat.event_count}
+                <span className="ml-1.5 text-[10px] text-[#78736A] tabular-nums">
+                  [{cat.event_count}]
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Advanced Search & Filter Bar */}
+        {/* Hairline Filter Bar */}
         <EventFilters
           filters={filters}
           categories={categories}
@@ -164,43 +214,41 @@ export default function HomePage() {
           onReset={resetFilters}
         />
 
-        {/* Results Header */}
-        <div className="flex items-center justify-between">
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#141311]">
           <div>
-            <h2 className="text-2xl font-extrabold font-display text-slate-900">
-              Upcoming & Published Events
-            </h2>
-            <p className="text-sm text-slate-500 mt-0.5">
-              {loading ? 'Searching events...' : `${events.length} event${events.length === 1 ? '' : 's'} found`}
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9381E]">
+              Live Schedule
             </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141311] tracking-tight mt-0.5">
+              Published Programmes
+            </h2>
           </div>
+          <p className="font-mono text-xs uppercase tracking-wider text-[#4A4741] tabular-nums">
+            {loading ? 'Querying...' : `${String(events.length).padStart(2, '0')} Listing${events.length === 1 ? '' : 's'}`}
+          </p>
         </div>
 
-        {/* Error Banner */}
         {error && (
-          <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700 font-medium">
+          <div className="border-l-4 border-[#D9381E] bg-[#FAF9F6] border border-[#141311] p-4 font-mono text-xs text-[#8B1E2E] font-semibold">
             {error}
           </div>
         )}
 
-        {/* Events Grid */}
         {loading ? (
-          <LoadingSpinner label="Loading published events..." />
+          <LoadingSpinner label="Retrieving live schedule..." />
         ) : events.length === 0 ? (
           <EmptyState
-            title="No matching events found"
-            description="Try adjusting your search keywords, category, date, or location filters."
+            title="No programmes match this filter"
+            description="Adjust your keywords, category index, date, or venue filter to reveal available events."
             action={
-              <button
-                onClick={resetFilters}
-                className="px-4 py-2 rounded-xl bg-[#0B1120] text-white text-sm font-semibold hover:bg-slate-800 transition"
-              >
-                Reset Filters
+              <button onClick={resetFilters} className="ev-btn-primary px-5 py-2.5">
+                Reset Query
               </button>
             }
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {events.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
@@ -208,11 +256,18 @@ export default function HomePage() {
         )}
       </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="border-t border-slate-200/80 bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p className="font-semibold text-slate-700">Eventra — Event Management & Registration System</p>
-          <p>Group 8 University Project · React · Express · PostgreSQL</p>
+      {/* Architectural Footer */}
+      <footer className="border-t-2 border-[#141311] bg-[#141311] text-[#FAF9F6] mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p className="font-display italic text-2xl font-bold">Eventra</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FAF9F6]/55 mt-1">
+              Event Management & Registration Registry
+            </p>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FAF9F6]/65">
+            Group 08 · React · Express · PostgreSQL
+          </p>
         </div>
       </footer>
     </div>
