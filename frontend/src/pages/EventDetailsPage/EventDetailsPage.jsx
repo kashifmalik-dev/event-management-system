@@ -224,7 +224,7 @@ export default function EventDetailsPage() {
                   className="h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${fillPct}%`,
-                    backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#145A4A' : '#145A4A',
+                    backgroundColor: isFull ? '#9B2C3B' : fillPct >= 75 ? '#C26D3A' : '#145A4A',
                   }}
                 />
               </div>
@@ -245,7 +245,11 @@ export default function EventDetailsPage() {
                   </p>
                 </div>
                 <Link
-                  to={`/organizer/events/${event.id}/attendees`}
+                  to={
+                    user.role === 'admin'
+                      ? `/admin/events/${event.id}/attendees`
+                      : `/organizer/events/${event.id}/attendees`
+                  }
                   className="btn-primary w-full py-3"
                 >
                   <UserCheck className="h-4 w-4" />

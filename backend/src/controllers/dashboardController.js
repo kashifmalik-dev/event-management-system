@@ -44,9 +44,8 @@ export const getAttendeeDashboard = async (req, res, next) => {
 
 export const getOrganizerDashboard = async (req, res, next) => {
   try {
-    const isAdmin = req.user.role === 'admin';
-    const params = isAdmin ? [] : [req.user.id];
-    const eventFilter = isAdmin ? '' : 'WHERE e.organizer_id = $1';
+    const params = [req.user.id];
+    const eventFilter = 'WHERE e.organizer_id = $1';
 
     const statsRes = await query(
       `SELECT

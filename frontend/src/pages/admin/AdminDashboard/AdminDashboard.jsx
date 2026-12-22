@@ -452,7 +452,7 @@ export default function AdminDashboard() {
                           <td className="py-3.5 px-5 text-right whitespace-nowrap">
                             <div className="inline-flex items-center gap-1.5">
                               <Link
-                                to={`/organizer/events/${ev.id}/attendees`}
+                                to={`/admin/events/${ev.id}/attendees`}
                                 className="btn-secondary px-2.5 py-1.5 text-xs rounded-lg"
                               >
                                 Attendees

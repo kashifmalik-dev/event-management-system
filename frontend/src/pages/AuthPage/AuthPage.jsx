@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Eye, EyeOff, Calendar, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -25,12 +25,22 @@ export default function AuthPage({ defaultMode = 'login' }) {
     setMode(defaultMode);
   }, [defaultMode]);
 
+  const getSafeRedirect = useCallback(
+    (role) => {
+      const fromPath = location.state?.from?.pathname;
+      if (fromPath && fromPath.startsWith('/events/')) {
+        return fromPath;
+      }
+      return getDashboardPath(role);
+    },
+    [location.state, getDashboardPath]
+  );
+
   useEffect(() => {
     if (user) {
-      const target = location.state?.from?.pathname || getDashboardPath(user.role);
-      navigate(target, { replace: true });
+      navigate(getSafeRedirect(user.role), { replace: true });
     }
-  }, [user, navigate, location.state, getDashboardPath]);
+  }, [user, navigate, getSafeRedirect]);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
@@ -47,8 +57,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
     try {
       if (mode === 'login') {
         const data = await login(form.email, form.password);
-        const target = location.state?.from?.pathname || getDashboardPath(data.user.role);
-        navigate(target, { replace: true });
+        navigate(getSafeRedirect(data.user.role), { replace: true });
       } else {
         const data = await register({
           name: form.name,

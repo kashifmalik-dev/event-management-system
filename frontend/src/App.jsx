@@ -38,7 +38,7 @@ export default function App() {
             <Route
               path="/organizer"
               element={
-                <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+                <ProtectedRoute allowedRoles={['organizer']}>
                   <OrganizerDashboard />
                 </ProtectedRoute>
               }
@@ -46,7 +46,7 @@ export default function App() {
             <Route
               path="/organizer/events/:id/attendees"
               element={
-                <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+                <ProtectedRoute allowedRoles={['organizer']}>
                   <OrganizerEventManage />
                 </ProtectedRoute>
               }
@@ -58,6 +58,14 @@ export default function App() {
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/events/:id/attendees"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <OrganizerEventManage />
                 </ProtectedRoute>
               }
             />
