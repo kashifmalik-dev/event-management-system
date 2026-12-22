@@ -1,35 +1,38 @@
 import './StatusBadge.css';
 
 const VARIANT_MAP = {
-  published: 'status-stamp--spruce',
-  confirmed: 'status-stamp--spruce',
-  active: 'status-stamp--spruce',
-  checked_in: 'status-stamp--carbon',
-  draft: 'status-stamp--ochre',
-  pending: 'status-stamp--ochre',
-  cancelled: 'status-stamp--oxblood',
-  inactive: 'status-stamp--oxblood',
-  blocked: 'status-stamp--oxblood',
-  completed: 'status-stamp--neutral',
-  admin: 'status-stamp--vermilion',
-  organizer: 'status-stamp--carbon',
-  attendee: 'status-stamp--spruce',
+  published: 'status-badge--sage',
+  confirmed: 'status-badge--sage',
+  active: 'status-badge--sage',
+  checked_in: 'status-badge--charcoal',
+  draft: 'status-badge--bronze',
+  pending: 'status-badge--bronze',
+  cancelled: 'status-badge--wine',
+  inactive: 'status-badge--wine',
+  blocked: 'status-badge--wine',
+  completed: 'status-badge--neutral',
+  admin: 'status-badge--terracotta',
+  organizer: 'status-badge--charcoal',
+  attendee: 'status-badge--sage',
 };
 
 const LABEL_MAP = {
   checked_in: 'Checked In',
-  pending: 'Awaiting Review',
+  pending: 'Pending Approval',
   inactive: 'Blocked',
 };
 
 export default function StatusBadge({ status, label, className = '' }) {
   const key = String(status || '').toLowerCase();
-  const style = VARIANT_MAP[key] || 'status-stamp--neutral';
-  const text = label || LABEL_MAP[key] || (key ? key.replace(/_/g, ' ') : '—');
+  const style = VARIANT_MAP[key] || 'status-badge--neutral';
+  const text =
+    label ||
+    LABEL_MAP[key] ||
+    (key ? key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '—');
 
   return (
-    <span className={`status-stamp ${style} ${className}`}>
-      <span className="status-stamp-dot" />
+    <span className={`status-badge ${style} ${className}`}>
+      <span className="status-badge-dot" />
       {text}
     </span>
   );

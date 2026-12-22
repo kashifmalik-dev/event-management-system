@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Eye, EyeOff, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Calendar, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import './AuthPage.css';
 
@@ -76,28 +76,21 @@ export default function AuthPage({ defaultMode = 'login' }) {
       className="auth-page-bg flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
       style={{ backgroundImage: "url('/images/auth-bg.jpg')" }}
     >
-      {/* Subtle twilight scrim so the venue photography glows while the card reads razor-sharp */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#141311]/35 via-[#141311]/45 to-[#141311]/70 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#141311]/30 via-[#141311]/40 to-[#141311]/62 pointer-events-none" />
 
-      {/* ONLY the centered Login / Register Glass Box */}
-      <div className="auth-glass-card relative z-10 w-full max-w-[420px] p-7 sm:p-9 text-[#FAF9F6]">
-        <span className="auth-crop auth-crop--tl" aria-hidden="true" />
-        <span className="auth-crop auth-crop--tr" aria-hidden="true" />
-        <span className="auth-crop auth-crop--bl" aria-hidden="true" />
-        <span className="auth-crop auth-crop--br" aria-hidden="true" />
-
-        {/* Wordmark */}
-        <Link to="/" className="flex flex-col items-center mb-7 group">
-          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.26em] text-[#D9381E] mb-1">
-            Issue 08 // Box Office
-          </span>
-          <span className="font-display italic text-4xl font-bold tracking-tight text-[#FAF9F6] group-hover:text-[#D9381E] transition-colors">
+      {/* Centered Login / Register Glass Box ONLY */}
+      <div className="auth-glass-card relative z-10 w-full max-w-[420px] p-7 sm:p-8 text-white">
+        <Link to="/" className="flex items-center justify-center gap-2.5 mb-6 group">
+          <div className="h-9 w-9 rounded-xl bg-[#B84A32] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <Calendar className="h-4 w-4" />
+          </div>
+          <span className="font-display text-2xl font-bold tracking-tight text-white">
             Eventra
           </span>
         </Link>
 
         {/* One-Click Login / Register Toggle */}
-        <div className="auth-toggle-track mb-6">
+        <div className="auth-toggle mb-6">
           <button
             type="button"
             onClick={() => switchMode('login')}
@@ -114,28 +107,24 @@ export default function AuthPage({ defaultMode = 'login' }) {
           </button>
         </div>
 
-        {/* Inline Feedback */}
         {error && (
-          <div className="mb-4 flex items-start gap-2.5 border-l-2 border-[#D9381E] bg-[#D9381E]/20 px-3.5 py-2.5 text-xs text-[#FAF9F6] leading-relaxed">
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#D9381E]" />
+          <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-[#9B2C3B]/25 border border-rose-300/35 px-3.5 py-2.5 text-xs text-rose-100 leading-relaxed">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-200" />
             <span>{error}</span>
           </div>
         )}
 
         {notice && (
-          <div className="mb-4 flex items-start gap-2.5 border-l-2 border-emerald-400 bg-emerald-500/20 px-3.5 py-2.5 text-xs text-emerald-100 leading-relaxed">
-            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-300" />
+          <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-[#1F6E52]/30 border border-emerald-300/35 px-3.5 py-2.5 text-xs text-emerald-100 leading-relaxed">
+            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-200" />
             <span>{notice}</span>
           </div>
         )}
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF9F6]/75 mb-1.5">
-                Full Name
-              </label>
+              <label className="block text-xs font-medium text-white/85 mb-1.5">Full Name</label>
               <input
                 type="text"
                 required
@@ -143,29 +132,25 @@ export default function AuthPage({ defaultMode = 'login' }) {
                 value={form.name}
                 onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                 placeholder="Enter your full name"
-                className="auth-field-input"
+                className="auth-input"
               />
             </div>
           )}
 
           <div>
-            <label className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF9F6]/75 mb-1.5">
-              Email Address
-            </label>
+            <label className="block text-xs font-medium text-white/85 mb-1.5">Email Address</label>
             <input
               type="email"
               required
               value={form.email}
               onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
               placeholder="name@example.com"
-              className="auth-field-input"
+              className="auth-input"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF9F6]/75 mb-1.5">
-              Password
-            </label>
+            <label className="block text-xs font-medium text-white/85 mb-1.5">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -173,13 +158,13 @@ export default function AuthPage({ defaultMode = 'login' }) {
                 minLength={mode === 'register' ? 6 : 1}
                 value={form.password}
                 onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
-                placeholder={mode === 'register' ? 'Minimum 6 characters' : 'Enter your password'}
-                className="auth-field-input pr-11"
+                placeholder={mode === 'register' ? 'At least 6 characters' : 'Enter your password'}
+                className="auth-input pr-11"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#FAF9F6]/50 hover:text-[#D9381E] transition"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/55 hover:text-white transition"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -189,9 +174,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
 
           {mode === 'register' && (
             <div>
-              <label className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF9F6]/75 mb-1.5">
-                Account Role
-              </label>
+              <label className="block text-xs font-medium text-white/85 mb-1.5">Account Type</label>
               <div className="grid grid-cols-2 gap-2.5">
                 {['attendee', 'organizer'].map((role) => {
                   const selected = form.role === role;
@@ -200,10 +183,10 @@ export default function AuthPage({ defaultMode = 'login' }) {
                       type="button"
                       key={role}
                       onClick={() => setForm((prev) => ({ ...prev, role }))}
-                      className={`py-2.5 px-3 font-mono text-[11px] font-bold uppercase tracking-[0.1em] border transition ${
+                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold capitalize border transition ${
                         selected
-                          ? 'bg-[#FAF9F6] border-[#FAF9F6] text-[#141311]'
-                          : 'bg-transparent border-[#FAF9F6]/25 text-[#FAF9F6]/70 hover:border-[#FAF9F6]'
+                          ? 'bg-white text-[#1C1B18] border-white'
+                          : 'bg-white/5 border-white/20 text-white/75 hover:bg-white/12'
                       }`}
                     >
                       {role}
@@ -212,8 +195,8 @@ export default function AuthPage({ defaultMode = 'login' }) {
                 })}
               </div>
               {form.role === 'organizer' && (
-                <p className="font-mono text-[10px] text-[#D9381E] mt-2 tracking-wide">
-                  * Admin approval required before first login.
+                <p className="text-[11px] text-white/75 mt-1.5">
+                  Organizer accounts require admin approval before first sign-in.
                 </p>
               )}
             </div>
@@ -222,39 +205,38 @@ export default function AuthPage({ defaultMode = 'login' }) {
           <button
             type="submit"
             disabled={submitting}
-            className="auth-submit-btn mt-3 flex items-center justify-center gap-2 disabled:opacity-55"
+            className="auth-submit mt-2 flex items-center justify-center gap-2"
           >
             {submitting
               ? mode === 'login'
-                ? 'Authenticating...'
-                : 'Creating Account...'
+                ? 'Signing in...'
+                : 'Creating account...'
               : mode === 'login'
-              ? 'Enter Platform'
+              ? 'Sign In'
               : 'Create Account'}
             {!submitting && <ArrowRight className="h-4 w-4" />}
           </button>
         </form>
 
-        {/* One-Click Switch Link */}
-        <p className="mt-6 pt-5 border-t border-[#FAF9F6]/15 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#FAF9F6]/65">
+        <p className="mt-6 text-center text-xs text-white/70">
           {mode === 'login' ? (
             <>
-              No account yet?{' '}
+              New to Eventra?{' '}
               <button
                 type="button"
                 onClick={() => switchMode('register')}
-                className="font-bold text-[#D9381E] hover:text-[#FAF9F6] underline underline-offset-4 transition"
+                className="font-semibold text-white underline underline-offset-4 hover:text-[#E7A291] transition"
               >
                 Register
               </button>
             </>
           ) : (
             <>
-              Already registered?{' '}
+              Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="font-bold text-[#D9381E] hover:text-[#FAF9F6] underline underline-offset-4 transition"
+                className="font-semibold text-white underline underline-offset-4 hover:text-[#E7A291] transition"
               >
                 Login
               </button>

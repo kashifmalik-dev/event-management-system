@@ -1,60 +1,35 @@
-/* AdminDashboard — Editorial Command Ledger */
+/* AdminDashboard styles */
 .admin-chart-track {
-  height: 10px;
-  background-color: #EFECE6;
-  border: 1px solid rgba(20, 19, 17, 0.25);
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #F2EFEA;
   overflow: hidden;
 }
 
-.admin-chart-bar {
+.admin-chart-fill {
   height: 100%;
-  background-color: #141311;
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  border-radius: 9999px;
+  background-color: #B84A32;
+  transition: width 0.5s ease-out;
 }
 
-.admin-chart-row:hover .admin-chart-bar {
-  background-color: #D9381E;
-}
-
-.admin-ledger-panel {
-  background-color: #FAF9F6;
-  border: 1px solid #141311;
-  border-top: 3px solid #141311;
-  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+.admin-table-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 20px -12px rgba(28, 27, 24, 0.08);
 }
 
-.admin-ledger-scroll {
+.admin-table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.admin-timeline-rail {
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.admin-timeline-rail::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: rgba(20, 19, 17, 0.25);
-}
-
-.admin-timeline-node {
-  position: relative;
-}
-
-.admin-timeline-node::before {
-  content: '';
-  position: absolute;
-  left: -1.5rem;
-  top: 0.45rem;
-  width: 11px;
-  height: 11px;
-  background-color: #FAF9F6;
-  border: 2px solid #D9381E;
+.admin-filter-bar {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.03);
 }

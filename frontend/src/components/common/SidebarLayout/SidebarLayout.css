@@ -1,55 +1,43 @@
-/* SidebarLayout — Architectural numbered rail */
-.rail-sidebar {
-  background-color: #FAF9F6;
-  border-right: 1px solid #141311;
+/* SidebarLayout — Clean calm portal rail */
+.sidebar-rail {
+  background-color: #FFFFFF;
+  border-right: 1px solid #E6E2DC;
 }
 
-.rail-nav-btn {
-  position: relative;
+.sidebar-nav-item {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  padding: 0.78rem 0.9rem;
-  border-bottom: 1px solid rgba(20, 19, 17, 0.1);
-  text-align: left;
-  color: #4A4741;
-  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.16s ease;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #5C5852;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.rail-nav-btn:hover {
-  background-color: #EFECE6;
-  color: #141311;
-  padding-left: 1.15rem;
+.sidebar-nav-item:hover {
+  background-color: #F2EFEA;
+  color: #1C1B18;
 }
 
-.rail-nav-btn--active {
-  background-color: #141311;
-  color: #FAF9F6;
-  padding-left: 1.15rem;
+.sidebar-nav-item--active {
+  background-color: #FBF1EE;
+  color: #9C3B26;
+  font-weight: 600;
 }
 
-.rail-nav-btn--active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background-color: #D9381E;
+.sidebar-nav-item--active:hover {
+  background-color: #FBF1EE;
+  color: #9C3B26;
 }
 
-.rail-nav-btn--active:hover {
-  background-color: #141311;
-  color: #FAF9F6;
+.sidebar-drawer {
+  animation: ev-drawer-slide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.rail-drawer {
-  animation: ev-drawer-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  border-right: 2px solid #141311;
-}
-
-@keyframes ev-drawer-in {
+@keyframes ev-drawer-slide {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }

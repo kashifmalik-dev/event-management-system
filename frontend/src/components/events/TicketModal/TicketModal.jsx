@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, Clock, MapPin, Copy, Check, Ticket, Users } from 'lucide-react';
+import { Calendar, Clock, MapPin, Copy, Check, CheckCircle2, Users } from 'lucide-react';
 import Modal from '../../common/Modal/Modal';
 import StatusBadge from '../../common/StatusBadge/StatusBadge';
 import { formatDate, formatTime, formatTicketId, formatDateTime } from '../../../utils/formatters';
@@ -28,120 +28,96 @@ export default function TicketModal({ isOpen, onClose, ticket, attendeeName }) {
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Admission Pass"
-      subtitle="PRESENT TICKET ID AT BOX-OFFICE CHECK-IN"
+      title="Event Ticket"
+      subtitle="Share this Ticket ID with the organizer at the check-in desk."
       maxWidth="max-w-md"
     >
-      <div className="boarding-pass">
-        {/* Masthead Strip */}
-        <div className="px-5 py-2.5 bg-[#D9381E] text-[#FAF9F6] flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
-          <span>EVENTRA // PASS</span>
-          <span>{ticket.category_name || 'ADMISSION'}</span>
-        </div>
-
-        {/* Cover Image */}
-        <div className="relative h-36 w-full overflow-hidden border-b-2 border-[#141311] bg-[#141311]">
+      <div className="ticket-card">
+        {/* Top Photo */}
+        <div className="relative h-40 w-full overflow-hidden bg-[#1C1B18]">
           <img
             src={ticket.image_url || '/images/event-technology.jpg'}
             alt={ticket.title}
             onError={(e) => {
               e.currentTarget.src = '/images/event-technology.jpg';
             }}
-            className="w-full h-full object-cover opacity-85"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/90 via-[#141311]/25 to-transparent" />
-          <div className="absolute top-3 right-3">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B18]/80 via-[#1C1B18]/20 to-transparent" />
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span className="px-2.5 py-1 rounded-full bg-white/95 text-[#1C1B18] text-[11px] font-semibold">
+              {ticket.category_name || 'Event'}
+            </span>
             <StatusBadge
               status={isCheckedIn ? 'checked_in' : isConfirmed ? 'confirmed' : 'cancelled'}
             />
           </div>
-          <h3 className="absolute bottom-3 left-5 right-5 font-display text-xl font-bold text-[#FAF9F6] leading-tight line-clamp-2">
+          <h3 className="absolute bottom-3.5 left-5 right-5 font-display text-xl font-bold text-white leading-snug line-clamp-2">
             {ticket.title}
           </h3>
         </div>
 
-        {/* Metadata Ledger */}
-        <div className="grid grid-cols-2 divide-x divide-[#141311]/15 border-b border-[#141311]/15">
-          <div className="p-4">
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A] flex items-center gap-1">
-              <Calendar className="h-3 w-3 text-[#D9381E]" /> Date
-            </p>
-            <p className="text-xs font-bold text-[#141311] mt-1">{formatDate(ticket.event_date)}</p>
+        {/* Event Info */}
+        <div className="px-5 py-4 space-y-2.5 text-sm text-[#5C5852]">
+          <div className="flex items-center gap-2.5">
+            <Calendar className="h-4 w-4 text-[#B84A32] shrink-0" />
+            <span className="font-medium text-[#1C1B18]">{formatDate(ticket.event_date)}</span>
           </div>
-          <div className="p-4">
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#78736A] flex items-center gap-1">
-              <Clock className="h-3 w-3 text-[#D9381E]" /> Doors
-            </p>
-            <p className="text-xs font-bold text-[#141311] mt-1 font-mono tabular-nums">
+          <div className="flex items-center gap-2.5">
+            <Clock className="h-4 w-4 text-[#B84A32] shrink-0" />
+            <span>
               {formatTime(ticket.start_time)}
-            </p>
-          </div>
-        </div>
-
-        <div className="px-5 py-3.5 space-y-2 text-xs text-[#4A4741]">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-[#D9381E] shrink-0" />
-            <span className="font-semibold text-[#141311] truncate">{ticket.location}</span>
-          </div>
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#141311]/10">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#78736A]">
-              Holder
+              {ticket.end_time ? ` – ${formatTime(ticket.end_time)}` : ''}
             </span>
-            <span className="font-bold text-[#141311] truncate">
-              {attendeeName || ticket.attendee_name || 'Guest'}
-            </span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <MapPin className="h-4 w-4 text-[#B84A32] shrink-0" />
+            <span className="truncate">{ticket.location}</span>
           </div>
           {ticket.capacity && (
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#78736A] flex items-center gap-1">
-                <Users className="h-3 w-3" /> Capacity
-              </span>
-              <span className="font-mono text-[11px] font-semibold text-[#141311] tabular-nums">
-                {ticket.registered_count ?? '—'} / {ticket.capacity}
+            <div className="flex items-center gap-2.5">
+              <Users className="h-4 w-4 text-[#B84A32] shrink-0" />
+              <span className="tabular-nums">
+                Capacity: {ticket.registered_count ?? '—'} of {ticket.capacity} seats
               </span>
             </div>
           )}
         </div>
 
-        {/* Perforated Tear-Off Carbon Stub */}
-        <div className="boarding-pass-stub px-6 py-5 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#D9381E] flex items-center gap-1.5">
-              <Ticket className="h-3.5 w-3.5" />
-              Check-In Code
+        {/* Tear-off Ticket ID Section */}
+        <div className="ticket-tear-divider px-5 py-5 space-y-4 bg-[#FCFBF9]">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#8C877E] font-medium">Attendee</span>
+            <span className="text-[#1C1B18] font-semibold truncate max-w-[65%]">
+              {attendeeName || ticket.attendee_name || 'Guest'}
             </span>
-            {isCheckedIn && (
-              <span className="boarding-verified-stamp">Verified</span>
-            )}
           </div>
 
-          <div className="boarding-pass-id px-4 py-3 text-center">
-            <p className="text-2xl sm:text-3xl font-bold text-[#FAF9F6] select-all">
+          <div className="ticket-code-panel px-4 py-4 text-center">
+            <p className="text-[11px] font-semibold text-[#8C877E] uppercase tracking-wider">
+              Ticket ID
+            </p>
+            <p className="ticket-code-text text-2xl sm:text-3xl font-bold text-[#1C1B18] mt-1 select-all">
               {ticketId}
             </p>
           </div>
 
-          <div className="boarding-pass-barcode" aria-hidden="true" />
-
           {isCheckedIn && ticket.check_in_time && (
-            <p className="font-mono text-[10px] text-emerald-300 text-center tabular-nums">
-              Admitted · {formatDateTime(ticket.check_in_time)}
-            </p>
+            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1F6E52] bg-[#EDF6F2] border border-[#CDE6DA] rounded-lg py-2 px-3">
+              <CheckCircle2 className="h-4 w-4" />
+              Checked in on {formatDateTime(ticket.check_in_time)}
+            </div>
           )}
 
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="w-full py-2.5 bg-[#FAF9F6] text-[#141311] hover:bg-[#D9381E] hover:text-[#FAF9F6] font-mono text-[11px] font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors"
-          >
+          <button type="button" onClick={handleCopy} className="btn-primary w-full py-2.5">
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5" />
-                Copied to Clipboard
+                <Check className="h-4 w-4 text-emerald-300" />
+                Copied Ticket ID
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
+                <Copy className="h-4 w-4" />
                 Copy Ticket ID
               </>
             )}

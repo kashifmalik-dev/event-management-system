@@ -17,19 +17,18 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
 
   const renderNav = (onItemClick) => (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-6 border-b border-[#141311] bg-[#EFECE6]">
-        <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#D9381E]">
-          {user?.role} · Portal
+      <div className="px-5 py-5 border-b border-[#E6E2DC]">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B84A32]">
+          {user?.role} Portal
         </p>
-        <p className="font-display text-lg font-bold text-[#141311] mt-1.5 truncate">{user?.name}</p>
-        <p className="font-mono text-[10px] text-[#4A4741] truncate mt-0.5">{user?.email}</p>
+        <p className="text-sm font-bold text-[#1C1B18] mt-1 truncate">{user?.name}</p>
+        <p className="text-xs text-[#8C877E] truncate mt-0.5">{user?.email}</p>
       </div>
 
-      <nav className="flex-1 py-2">
-        {navItems.map((item, idx) => {
+      <nav className="flex-1 p-3 space-y-1">
+        {navItems.map((item) => {
           const Icon = item.icon;
           const active = activeKey === item.key;
-          const indexNum = String(idx + 1).padStart(2, '0');
 
           if (item.to) {
             return (
@@ -37,12 +36,11 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
                 key={item.key}
                 to={item.to}
                 onClick={onItemClick}
-                className="rail-nav-btn"
+                className="sidebar-nav-item"
               >
-                <span className="flex items-center gap-3 min-w-0">
-                  <span className="font-mono text-[10px] text-[#78736A] tabular-nums">{indexNum}</span>
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  <span className="text-xs font-semibold uppercase tracking-wider truncate">{item.label}</span>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon className="h-[18px] w-[18px] shrink-0" />
+                  <span className="truncate">{item.label}</span>
                 </span>
               </Link>
             );
@@ -55,27 +53,16 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
                 onSelect(item.key);
                 onItemClick?.();
               }}
-              className={`rail-nav-btn ${active ? 'rail-nav-btn--active' : ''}`}
+              className={`sidebar-nav-item ${active ? 'sidebar-nav-item--active' : ''}`}
             >
-              <span className="flex items-center gap-3 min-w-0">
-                <span
-                  className={`font-mono text-[10px] tabular-nums ${
-                    active ? 'text-[#D9381E]' : 'text-[#78736A]'
-                  }`}
-                >
-                  {indexNum}
-                </span>
-                <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-semibold uppercase tracking-wider truncate">
-                  {item.label}
-                </span>
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Icon className="h-[18px] w-[18px] shrink-0" />
+                <span className="truncate">{item.label}</span>
               </span>
               {typeof item.badge === 'number' && item.badge > 0 && (
                 <span
-                  className={`font-mono px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                    active
-                      ? 'bg-[#D9381E] text-[#FAF9F6]'
-                      : 'bg-[#141311] text-[#FAF9F6]'
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                    active ? 'bg-[#B84A32] text-white' : 'bg-[#F2EFEA] text-[#5C5852]'
                   }`}
                 >
                   {item.badge}
@@ -86,12 +73,12 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
         })}
       </nav>
 
-      <div className="p-4 border-t border-[#141311]">
+      <div className="p-3 border-t border-[#E6E2DC]">
         <button
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 py-2.5 border border-[#8B1E2E] text-[#8B1E2E] hover:bg-[#8B1E2E] hover:text-[#FAF9F6] font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9B2C3B] hover:bg-[#FAEEF0] transition-colors"
         >
-          <LogOut className="h-3.5 w-3.5" />
+          <LogOut className="h-[18px] w-[18px]" />
           Sign Out
         </button>
       </div>
@@ -99,29 +86,27 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
   );
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#F9F8F6]">
       <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
         {/* Desktop Sidebar */}
-        <aside className="rail-sidebar hidden lg:block w-64 shrink-0">
+        <aside className="sidebar-rail hidden lg:block w-64 shrink-0">
           <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">{renderNav()}</div>
         </aside>
 
         {/* Mobile Drawer */}
         {sidebarOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
-            <div className="fixed inset-0 bg-[#141311]/70" onClick={() => setSidebarOpen(false)} />
-            <aside className="rail-drawer relative w-72 max-w-[85vw] bg-[#FAF9F6] h-full flex flex-col">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#141311] bg-[#141311] text-[#FAF9F6]">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-                  Navigation
-                </span>
+            <div className="fixed inset-0 bg-[#1C1B18]/45 backdrop-blur-[2px]" onClick={() => setSidebarOpen(false)} />
+            <aside className="sidebar-drawer relative w-72 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E6E2DC]">
+                <span className="font-display font-bold text-[#1C1B18]">Menu</span>
                 <button
                   onClick={() => setSidebarOpen(false)}
-                  className="p-1 text-[#FAF9F6]/70 hover:text-[#D9381E]"
+                  className="p-1.5 rounded-lg text-[#5C5852] hover:bg-[#F2EFEA]"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 </button>
               </div>
               <div className="flex-1 overflow-y-auto">{renderNav(() => setSidebarOpen(false))}</div>
@@ -130,17 +115,14 @@ export default function SidebarLayout({ title, subtitle, navItems, activeKey, on
         )}
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b-2 border-[#141311]">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D9381E] mb-1.5">
-                {user?.role} // Workspace
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141311] leading-none">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1B18] leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-sm text-[#4A4741] mt-2">{subtitle}</p>
+                <p className="text-sm text-[#5C5852] mt-1">{subtitle}</p>
               )}
             </div>
             {headerAction}

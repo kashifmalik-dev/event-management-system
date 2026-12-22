@@ -1,53 +1,29 @@
-/* TicketCheckInDesk — Carbon Box-Office Terminal */
-.gate-console {
-  background-color: #141311;
-  background-image:
-    linear-gradient(to right, rgba(250, 249, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(250, 249, 246, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
-  border: 1px solid #141311;
-  border-top: 4px solid #D9381E;
-  box-shadow: 6px 6px 0 rgba(20, 19, 17, 0.28);
+/* TicketCheckInDesk — Clean focused check-in & capacity desk */
+.checkin-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 8px 24px -14px rgba(28, 27, 24, 0.1);
 }
 
-.gate-live-led {
-  width: 7px;
-  height: 7px;
-  background-color: #4ADE80;
-  animation: ev-led-blink 1.8s ease-in-out infinite;
-}
-
-@keyframes ev-led-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-.gate-ticket-field {
+.checkin-code-input {
   font-family: var(--font-mono);
-  letter-spacing: 0.14em;
-  background-color: #FAF9F6;
-  color: #141311;
-  border: 2px solid #FAF9F6;
+  letter-spacing: 0.08em;
 }
 
-.gate-ticket-field:focus {
-  outline: none;
-  border-color: #D9381E;
+.checkin-feedback {
+  animation: ev-feedback-in 0.2s ease-out;
 }
 
-.gate-receipt {
-  animation: ev-receipt-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  border-left-width: 4px;
-}
-
-@keyframes ev-receipt-in {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes ev-feedback-in {
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.seat-upgrade-rail {
-  background-color: #FAF9F6;
-  border: 1px solid #141311;
-  border-left: 4px solid #174E3C;
-  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.12);
+.capacity-bar-card {
+  background-color: #F2EFEA;
+  border: 1px solid #E3DED6;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
 }

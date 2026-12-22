@@ -84,13 +84,13 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isEditing ? 'Edit Production Sheet' : 'New Event Specification'}
-      subtitle="DEFINE SCHEDULE // VENUE // SEAT CAPACITY // COVER ART"
+      title={isEditing ? 'Edit Event' : 'Create New Event'}
+      subtitle="Add your event schedule, venue details, seat limit, and cover image."
       maxWidth="max-w-3xl"
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="border-l-4 border-[#D9381E] bg-[#D9381E]/10 px-4 py-3 font-mono text-xs text-[#8B1E2E] font-semibold">
+          <div className="rounded-xl bg-[#FAEEF0] border border-[#EBC9CE] px-4 py-3 text-sm text-[#9B2C3B] font-medium">
             {error}
           </div>
         )}
@@ -104,7 +104,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
               value={form.title}
               onChange={(e) => handleChange('title', e.target.value)}
               placeholder="e.g., Annual Tech Innovation Summit"
-              className="ev-input w-full px-3.5 py-2.5 text-sm font-medium"
+              className="field-input w-full px-3.5 py-2.5"
             />
           </div>
 
@@ -114,7 +114,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
               required
               value={form.category_id}
               onChange={(e) => handleChange('category_id', e.target.value)}
-              className="ev-input w-full px-3.5 py-2.5 text-sm"
+              className="field-input w-full px-3.5 py-2.5"
             >
               <option value="">Select category</option>
               {categories.map((cat) => (
@@ -126,14 +126,14 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
           </div>
 
           <div>
-            <label className="event-form-label">Capacity (Total Seats)</label>
+            <label className="event-form-label">Capacity (Max Seats)</label>
             <input
               type="number"
               min="1"
               required
               value={form.capacity}
               onChange={(e) => handleChange('capacity', e.target.value)}
-              className="ev-input w-full px-3.5 py-2.5 text-sm font-mono tabular-nums"
+              className="field-input w-full px-3.5 py-2.5 tabular-nums"
             />
           </div>
 
@@ -145,7 +145,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
               value={form.location}
               onChange={(e) => handleChange('location', e.target.value)}
               placeholder="e.g., Main Auditorium, Block B"
-              className="ev-input w-full px-3.5 py-2.5 text-sm"
+              className="field-input w-full px-3.5 py-2.5"
             />
           </div>
 
@@ -156,7 +156,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
               required
               value={form.event_date}
               onChange={(e) => handleChange('event_date', e.target.value)}
-              className="ev-input w-full px-3.5 py-2.5 text-sm font-mono"
+              className="field-input w-full px-3.5 py-2.5"
             />
           </div>
 
@@ -168,7 +168,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
                 required
                 value={form.start_time}
                 onChange={(e) => handleChange('start_time', e.target.value)}
-                className="ev-input w-full px-3 py-2.5 text-sm font-mono"
+                className="field-input w-full px-3 py-2.5"
               />
             </div>
             <div>
@@ -178,32 +178,32 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
                 required
                 value={form.end_time}
                 onChange={(e) => handleChange('end_time', e.target.value)}
-                className="ev-input w-full px-3 py-2.5 text-sm font-mono"
+                className="field-input w-full px-3 py-2.5"
               />
             </div>
           </div>
 
           <div className="sm:col-span-2">
-            <label className="event-form-label">Description & Agenda</label>
+            <label className="event-form-label">Description</label>
             <textarea
               rows={3}
               required
               value={form.description}
               onChange={(e) => handleChange('description', e.target.value)}
-              placeholder="Describe the agenda, speakers, and what attendees should expect..."
-              className="ev-input w-full px-3.5 py-2.5 text-sm"
+              placeholder="Share the agenda, speakers, and what attendees should expect..."
+              className="field-input w-full px-3.5 py-2.5"
             />
           </div>
 
           <div>
-            <label className="event-form-label">Release Status</label>
+            <label className="event-form-label">Status</label>
             <select
               value={form.status}
               onChange={(e) => handleChange('status', e.target.value)}
-              className="ev-input w-full px-3.5 py-2.5 text-sm"
+              className="field-input w-full px-3.5 py-2.5"
             >
-              <option value="draft">Draft (Internal)</option>
-              <option value="published">Published (Live Booking)</option>
+              <option value="draft">Draft (Hidden from public)</option>
+              <option value="published">Published (Open for booking)</option>
               {isEditing && <option value="completed">Completed</option>}
               {isEditing && <option value="cancelled">Cancelled</option>}
             </select>
@@ -216,15 +216,14 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
               value={form.image_url}
               onChange={(e) => handleChange('image_url', e.target.value)}
               placeholder="/images/event-technology.jpg"
-              className="ev-input w-full px-3.5 py-2.5 text-xs font-mono"
+              className="field-input w-full px-3.5 py-2.5"
             />
           </div>
         </div>
 
-        {/* Curated Cover Picker */}
-        <div className="pt-3 border-t border-[#141311]/12">
-          <p className="event-form-label">Select Curated Editorial Cover</p>
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2.5 mt-2">
+        <div>
+          <p className="event-form-label">Or choose a curated cover photo</p>
+          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 mt-1.5">
             {GALLERY_IMAGES.map((img) => {
               const selected = form.image_url === img.url;
               return (
@@ -233,9 +232,7 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
                   key={img.url}
                   onClick={() => handleChange('image_url', img.url)}
                   title={img.label}
-                  className={`event-form-cover-option ${
-                    selected ? 'event-form-cover-option--selected' : ''
-                  }`}
+                  className={`event-form-cover ${selected ? 'event-form-cover--selected' : ''}`}
                 >
                   <img src={img.url} alt={img.label} className="h-full w-full object-cover" />
                 </button>
@@ -244,20 +241,12 @@ export default function EventFormModal({ isOpen, onClose, categories, initialEve
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#141311]/20">
-          <button
-            type="button"
-            onClick={onClose}
-            className="ev-btn-ghost px-4 py-2.5"
-          >
-            Discard
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E6E2DC]">
+          <button type="button" onClick={onClose} className="btn-secondary px-4 py-2.5">
+            Cancel
           </button>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="ev-btn-primary px-6 py-2.5 disabled:opacity-60"
-          >
-            {submitting ? 'Saving...' : isEditing ? 'Save Changes →' : 'Publish Event Sheet →'}
+          <button type="submit" disabled={submitting} className="btn-accent px-5 py-2.5">
+            {submitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Event'}
           </button>
         </div>
       </form>

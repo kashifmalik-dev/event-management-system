@@ -131,39 +131,36 @@ export default function OrganizerDashboard() {
   const recentRegs = dashboard?.recentRegistrations || [];
 
   const navItems = [
-    { key: 'overview', label: 'Production Stats', icon: LayoutDashboard },
+    { key: 'overview', label: 'Overview', icon: LayoutDashboard },
     { key: 'checkin', label: 'Check-In Desk', icon: Ticket },
-    { key: 'events', label: 'My Programmes', icon: CalendarDays, badge: stats.total_events || 0 },
-    { key: 'registrations', label: 'Booking Feed', icon: Users },
+    { key: 'events', label: 'My Events', icon: CalendarDays, badge: stats.total_events || 0 },
+    { key: 'registrations', label: 'Recent Bookings', icon: Users },
   ];
 
   return (
     <SidebarLayout
       title={
         activeTab === 'overview'
-          ? 'Production Console'
+          ? 'Organizer Dashboard'
           : activeTab === 'checkin'
-          ? 'Gate Check-In Desk'
+          ? 'Check-In Desk'
           : activeTab === 'events'
-          ? 'Manage Programmes'
+          ? 'My Events'
           : 'Recent Bookings'
       }
-      subtitle="Orchestrate schedules, monitor capacity telemetry, and admit attendees by Ticket ID."
+      subtitle="Create and publish events, upgrade seat limits, and verify Ticket IDs."
       navItems={navItems}
       activeKey={activeTab}
       onSelect={setActiveTab}
       headerAction={
-        <button
-          onClick={handleOpenCreate}
-          className="ev-btn-accent px-4 py-2.5 inline-flex items-center justify-center gap-2"
-        >
+        <button onClick={handleOpenCreate} className="btn-accent px-4 py-2.5">
           <CalendarPlus className="h-4 w-4" />
-          New Event
+          Create Event
         </button>
       }
     >
       {loading && !dashboard ? (
-        <LoadingSpinner label="Syncing studio metrics..." />
+        <LoadingSpinner label="Loading organizer analytics..." />
       ) : (
         <div className="space-y-8">
           {/* OVERVIEW */}
@@ -171,49 +168,48 @@ export default function OrganizerDashboard() {
             <>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard
-                  label="Programmes"
+                  label="Total Events"
                   value={stats.total_events || 0}
-                  subtitle={`${stats.published_events || 0} LIVE · ${stats.draft_events || 0} DRAFT`}
+                  subtitle={`${stats.published_events || 0} published · ${stats.draft_events || 0} draft`}
                   icon={CalendarDays}
                   accent="indigo"
                 />
                 <StatCard
                   label="Registrations"
                   value={stats.total_registrations || 0}
-                  subtitle={`OF ${stats.total_capacity || 0} SEATS`}
+                  subtitle={`Out of ${stats.total_capacity || 0} total seats`}
                   icon={Users}
                   accent="amber"
                 />
                 <StatCard
-                  label="Fill Rate"
+                  label="Capacity Fill"
                   value={`${stats.fill_rate || 0}%`}
-                  subtitle="PORTFOLIO CAPACITY"
+                  subtitle="Across all events"
                   icon={BarChart3}
                   accent="slate"
                 />
                 <StatCard
                   label="Check-In Rate"
                   value={`${stats.check_in_rate || 0}%`}
-                  subtitle={`${stats.total_checked_in || 0} ADMITTED`}
+                  subtitle={`${stats.total_checked_in || 0} checked in`}
                   icon={CheckCircle2}
                   accent="emerald"
                 />
               </div>
 
-              {/* Dual-Track Hatched Telemetry Board */}
-              <div className="bg-[#FAF9F6] border border-[#141311] border-t-4 border-t-[#141311] shadow-[4px_4px_0_rgba(20,19,17,0.14)] p-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-[#141311]/15">
+              <div className="surface-card p-6">
+                <div className="flex items-center justify-between mb-5">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D9381E]">
-                      Live Telemetry
-                    </p>
-                    <h2 className="font-display text-2xl font-bold text-[#141311] mt-0.5">
-                      Capacity & Gate Attendance
+                    <h2 className="font-display text-lg font-bold text-[#1C1B18]">
+                      Registration & Check-In Progress
                     </h2>
+                    <p className="text-xs text-[#8C877E] mt-0.5">
+                      Live seat bookings and attendance per event
+                    </p>
                   </div>
                   <button
                     onClick={() => setActiveTab('events')}
-                    className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141311] hover:text-[#D9381E] transition"
+                    className="text-xs font-semibold text-[#B84A32] hover:text-[#9C3B26]"
                   >
                     Manage All →
                   </button>
@@ -221,10 +217,10 @@ export default function OrganizerDashboard() {
 
                 {breakdown.length === 0 ? (
                   <EmptyState
-                    title="No programmes created yet"
-                    description="Launch your first event sheet to track live seat fills and gate check-ins."
+                    title="No events created yet"
+                    description="Create your first event to start tracking registrations and check-ins."
                     action={
-                      <button onClick={handleOpenCreate} className="ev-btn-primary px-5 py-2.5">
+                      <button onClick={handleOpenCreate} className="btn-accent px-4 py-2">
                         Create First Event
                       </button>
                     }
@@ -235,46 +231,39 @@ export default function OrganizerDashboard() {
                       const pct = ev.capacity > 0 ? Math.min(Math.round((ev.registered_count / ev.capacity) * 100), 100) : 0;
                       const checkPct = ev.capacity > 0 ? Math.min(Math.round((ev.checked_in_count / ev.capacity) * 100), 100) : 0;
                       return (
-                        <div key={ev.id} className="p-4 border border-[#141311]/18 bg-[#EFECE6]/55">
+                        <div key={ev.id} className="p-4 rounded-xl bg-[#F9F8F6] border border-[#E6E2DC]">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <Link
                                 to={`/organizer/events/${ev.id}/attendees`}
-                                className="font-display text-base font-bold text-[#141311] hover:text-[#D9381E] transition"
+                                className="font-semibold text-sm text-[#1C1B18] hover:text-[#B84A32] transition-colors"
                               >
                                 {ev.title}
                               </Link>
                               <StatusBadge status={ev.status} />
                             </div>
-                            <div className="flex items-center gap-4 font-mono text-[11px] font-bold tabular-nums">
-                              <span className="text-[#D9381E]">
-                                {ev.registered_count}/{ev.capacity} BOOKED ({pct}%)
+                            <div className="flex items-center gap-4 text-xs font-semibold tabular-nums">
+                              <span className="text-[#5C5852]">
+                                {ev.registered_count} / {ev.capacity} registered ({pct}%)
                               </span>
-                              <span className="text-[#174E3C]">
-                                {ev.checked_in_count} IN
+                              <span className="text-[#1F6E52]">
+                                {ev.checked_in_count} checked in
                               </span>
                             </div>
                           </div>
-                          <div className="telemetry-track">
-                            <div className="telemetry-fill-registered" style={{ width: `${pct}%` }} />
-                            <div className="telemetry-fill-checkedin" style={{ width: `${checkPct}%` }} />
+                          <div className="organizer-progress-track">
+                            <div className="organizer-progress-registered" style={{ width: `${pct}%` }} />
+                            <div className="organizer-progress-checkedin" style={{ width: `${checkPct}%` }} />
                           </div>
                         </div>
                       );
                     })}
-                    <div className="flex flex-wrap items-center gap-6 font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4741] pt-2">
+                    <div className="flex items-center gap-5 text-xs text-[#5C5852] pt-1">
                       <span className="flex items-center gap-2">
-                        <span
-                          className="h-3 w-5 border border-[#141311] inline-block"
-                          style={{
-                            background: 'repeating-linear-gradient(-45deg, #D9381E, #D9381E 3px, #B52A13 3px, #B52A13 6px)',
-                          }}
-                        />
-                        Registered
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#E2A391]" /> Registered
                       </span>
                       <span className="flex items-center gap-2">
-                        <span className="h-3 w-5 bg-[#174E3C] border border-[#141311] inline-block" />
-                        Checked In
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#1F6E52]" /> Checked In
                       </span>
                     </div>
                   </div>
@@ -283,7 +272,7 @@ export default function OrganizerDashboard() {
             </>
           )}
 
-          {/* TICKET ID CHECK-IN DESK */}
+          {/* CHECK-IN DESK */}
           {activeTab === 'checkin' && (
             <div className="space-y-6">
               <TicketCheckInDesk
@@ -291,23 +280,26 @@ export default function OrganizerDashboard() {
                 onCheckedIn={loadData}
                 onSeatsUpdated={loadData}
               />
-              <div className="bg-[#FAF9F6] border border-[#141311] p-5">
-                <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A4741] mb-4">
-                  Direct Access // Event Attendee Ledgers
+              <div className="surface-card p-5">
+                <h3 className="font-display text-sm font-bold text-[#1C1B18] mb-3.5">
+                  Open an Event’s Full Attendee List
                 </h3>
                 {events.length === 0 ? (
-                  <p className="font-mono text-xs text-[#78736A]">Create an event first to manage attendees.</p>
+                  <p className="text-sm text-[#8C877E]">Create an event first to manage attendees.</p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {events.map((ev) => (
                       <Link
                         key={ev.id}
                         to={`/organizer/events/${ev.id}/attendees`}
-                        className="p-4 border border-[#141311]/25 bg-[#EFECE6]/50 hover:border-[#141311] hover:bg-[#141311] hover:text-[#FAF9F6] transition-colors flex flex-col gap-1 group"
+                        className="p-4 rounded-xl border border-[#E6E2DC] bg-[#F9F8F6] hover:border-[#B84A32] hover:bg-[#FBF1EE]/50 transition flex flex-col gap-1"
                       >
-                        <span className="font-display text-base font-bold truncate">{ev.title}</span>
-                        <span className="font-mono text-[10px] opacity-75 tabular-nums">
-                          {ev.registered_count}/{ev.capacity} BOOKED · {ev.checked_in_count} IN
+                        <span className="text-sm font-bold text-[#1C1B18] truncate">{ev.title}</span>
+                        <span className="text-xs text-[#5C5852] tabular-nums">
+                          {ev.registered_count}/{ev.capacity} registered ·{' '}
+                          <span className="text-[#1F6E52] font-semibold">
+                            {ev.checked_in_count} checked in
+                          </span>
                         </span>
                       </Link>
                     ))}
@@ -325,7 +317,7 @@ export default function OrganizerDashboard() {
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
-                    className={`prod-filter-tab ${statusFilter === st ? 'prod-filter-tab--active' : ''}`}
+                    className={`organizer-status-pill ${statusFilter === st ? 'organizer-status-pill--active' : ''}`}
                   >
                     {st}
                   </button>
@@ -334,23 +326,23 @@ export default function OrganizerDashboard() {
 
               {events.length === 0 ? (
                 <EmptyState
-                  title="No programmes match this status"
-                  description="Create a new event sheet or select another release status tab."
+                  title="No events match this filter"
+                  description="Create a new event or switch status filter to see your events."
                 />
               ) : (
-                <div className="space-y-5">
+                <div className="space-y-4">
                   {events.map((ev) => (
-                    <div key={ev.id} className="prod-event-strip flex flex-col md:flex-row overflow-hidden">
-                      <div className="md:w-52 h-40 md:h-auto bg-[#141311] relative shrink-0 border-b md:border-b-0 md:border-r border-[#141311]">
+                    <div key={ev.id} className="organizer-event-card">
+                      <div className="md:w-52 h-40 md:h-auto bg-[#1C1B18] relative shrink-0">
                         <img
                           src={ev.image_url || '/images/event-technology.jpg'}
                           alt={ev.title}
                           onError={(e) => {
                             e.currentTarget.src = '/images/event-technology.jpg';
                           }}
-                          className="w-full h-full object-cover opacity-90"
+                          className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FAF9F6] text-[#141311] border border-[#141311] font-mono text-[9px] font-bold uppercase tracking-wider">
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#1C1B18]/75 backdrop-blur-sm text-white text-[11px] font-medium">
                           {ev.category_name}
                         </span>
                       </div>
@@ -359,35 +351,35 @@ export default function OrganizerDashboard() {
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <StatusBadge status={ev.status} />
-                            <div className="flex items-center gap-4 font-mono text-[11px] font-bold tabular-nums">
-                              <span className="text-[#141311]">{ev.registered_count}/{ev.capacity} SEATS</span>
-                              <span className="text-[#174E3C]">{ev.checked_in_count} IN</span>
+                            <div className="flex items-center gap-3 text-xs font-semibold tabular-nums">
+                              <span className="text-[#5C5852]">{ev.registered_count}/{ev.capacity} registered</span>
+                              <span className="text-[#1F6E52]">{ev.checked_in_count} checked in</span>
                             </div>
                           </div>
-                          <h3 className="font-display text-xl font-bold text-[#141311]">{ev.title}</h3>
-                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-[#4A4741]">
-                            <span className="flex items-center gap-1.5 tabular-nums">
-                              <Clock className="h-3.5 w-3.5 text-[#D9381E]" />
+                          <h3 className="font-display text-lg font-bold text-[#1C1B18]">{ev.title}</h3>
+                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#5C5852] font-medium">
+                            <span className="flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5 text-[#B84A32]" />
                               {formatDate(ev.event_date)} · {formatTime(ev.start_time)} – {formatTime(ev.end_time)}
                             </span>
                             <span className="flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-[#D9381E]" />
+                              <MapPin className="h-3.5 w-3.5 text-[#B84A32]" />
                               {ev.location}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#141311]/12">
+                        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F2EFEA]">
                           <Link
                             to={`/organizer/events/${ev.id}/attendees`}
-                            className="ev-btn-primary px-3 py-1.5 text-[10px] inline-flex items-center gap-1.5"
+                            className="btn-primary px-3 py-1.5 text-xs rounded-lg"
                           >
                             <UserCheck className="h-3.5 w-3.5" />
-                            Attendees & Gate
+                            Attendees & Check-In
                           </Link>
                           <button
                             onClick={() => handleOpenEdit(ev)}
-                            className="ev-btn-ghost px-3 py-1.5 text-[10px] inline-flex items-center gap-1.5"
+                            className="btn-secondary px-3 py-1.5 text-xs rounded-lg"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             Edit
@@ -395,7 +387,7 @@ export default function OrganizerDashboard() {
                           {ev.status === 'draft' && (
                             <button
                               onClick={() => handlePublish(ev)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#174E3C] text-[#FAF9F6] border border-[#174E3C] hover:bg-[#141311] font-mono text-[10px] font-bold uppercase tracking-wider transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F6E52] hover:bg-[#195942] text-white text-xs font-semibold transition"
                             >
                               <Send className="h-3.5 w-3.5" />
                               Publish
@@ -404,15 +396,15 @@ export default function OrganizerDashboard() {
                           {ev.status !== 'cancelled' && ev.status !== 'completed' && (
                             <button
                               onClick={() => setConfirmState({ type: 'cancel', event: ev })}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#A97014] text-[#8C5B0B] hover:bg-[#A97014] hover:text-[#FAF9F6] font-mono text-[10px] font-bold uppercase tracking-wider transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBF4E6] hover:bg-[#F5E8CE] text-[#8F5A12] border border-[#EDD9B3] text-xs font-semibold transition"
                             >
                               <Ban className="h-3.5 w-3.5" />
-                              Cancel
+                              Cancel Event
                             </button>
                           )}
                           <button
                             onClick={() => setConfirmState({ type: 'delete', event: ev })}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8B1E2E] text-[#8B1E2E] hover:bg-[#8B1E2E] hover:text-[#FAF9F6] font-mono text-[10px] font-bold uppercase tracking-wider transition-colors ml-auto"
+                            className="btn-danger-outline px-3 py-1.5 text-xs rounded-lg ml-auto"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             Delete
@@ -428,33 +420,33 @@ export default function OrganizerDashboard() {
 
           {/* RECENT REGISTRATIONS */}
           {activeTab === 'registrations' && (
-            <div className="bg-[#FAF9F6] border border-[#141311] border-t-4 border-t-[#141311] overflow-hidden">
-              <div className="px-6 py-3.5 bg-[#EFECE6] border-b border-[#141311]">
-                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#141311]">
-                  Live Attendee Booking Log
+            <div className="surface-card overflow-hidden">
+              <div className="px-6 py-4 border-b border-[#E6E2DC]">
+                <h2 className="font-display text-base font-bold text-[#1C1B18]">
+                  Latest Attendee Activity
                 </h2>
               </div>
               {recentRegs.length === 0 ? (
-                <p className="font-mono text-xs text-[#78736A] text-center py-12">No registrations logged yet.</p>
+                <p className="text-sm text-[#8C877E] text-center py-12">No registrations yet.</p>
               ) : (
-                <div className="divide-y divide-[#141311]/12">
+                <div className="divide-y divide-[#F2EFEA]">
                   {recentRegs.map((r) => (
                     <div
                       key={r.registration_id}
-                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#EFECE6]/70 transition-colors"
+                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FBFBF9] transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-bold text-[#141311]">
+                        <p className="text-sm font-semibold text-[#1C1B18]">
                           {r.attendee_name}{' '}
-                          <span className="font-normal text-[#4A4741]">booked</span>{' '}
+                          <span className="font-normal text-[#5C5852]">registered for</span>{' '}
                           <Link
                             to={`/organizer/events/${r.event_id}/attendees`}
-                            className="underline decoration-[#D9381E] underline-offset-4 hover:text-[#D9381E]"
+                            className="text-[#B84A32] hover:underline"
                           >
                             {r.event_title}
                           </Link>
                         </p>
-                        <p className="font-mono text-[10px] text-[#78736A] mt-1 tabular-nums">
+                        <p className="text-xs text-[#8C877E] mt-0.5 tabular-nums">
                           {r.attendee_email} · {formatDateTime(r.registration_date)}
                         </p>
                       </div>
@@ -484,13 +476,13 @@ export default function OrganizerDashboard() {
         isOpen={Boolean(confirmState)}
         onClose={() => setConfirmState(null)}
         onConfirm={handleConfirmAction}
-        title={confirmState?.type === 'cancel' ? 'Cancel Programme?' : 'Delete Programme?'}
+        title={confirmState?.type === 'cancel' ? 'Cancel Event?' : 'Delete Event?'}
         message={
           confirmState?.type === 'cancel'
-            ? `Cancelling "${confirmState?.event?.title}" notifies all confirmed attendees and closes registration.`
-            : `Permanently delete "${confirmState?.event?.title}"? Events with registration records must be cancelled instead.`
+            ? `Cancelling "${confirmState?.event?.title}" will notify all confirmed attendees and close registrations.`
+            : `Permanently delete "${confirmState?.event?.title}"? Events with existing registration history must be cancelled instead.`
         }
-        confirmText={confirmState?.type === 'cancel' ? 'Cancel Event' : 'Delete Permanently'}
+        confirmText={confirmState?.type === 'cancel' ? 'Yes, Cancel Event' : 'Yes, Delete'}
         loading={confirmBusy}
       />
     </SidebarLayout>

@@ -20,17 +20,17 @@ export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'ma
 
   return (
     <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className={`modal-sheet relative w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden`}>
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#141311]/20 bg-[#EFECE6]">
+      <div className={`modal-panel relative w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden`}>
+        <div className="flex items-start justify-between gap-4 px-6 py-4.5 border-b border-[#E6E2DC]">
           <div>
-            <h2 className="text-xl font-bold text-[#141311] font-display tracking-tight">{title}</h2>
+            <h2 className="font-display text-lg font-bold text-[#1C1B18]">{title}</h2>
             {subtitle && (
-              <p className="font-mono text-[11px] text-[#4A4741] mt-1 tracking-wide">{subtitle}</p>
+              <p className="text-xs text-[#5C5852] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="modal-close-btn shrink-0"
+            className="h-8 w-8 rounded-lg flex items-center justify-center text-[#5C5852] hover:text-[#1C1B18] hover:bg-[#F2EFEA] transition-colors shrink-0"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />

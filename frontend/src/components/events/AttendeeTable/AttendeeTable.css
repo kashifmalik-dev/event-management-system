@@ -1,54 +1,52 @@
-/* AttendeeTable — Editorial Ledger */
-.ledger-shell {
-  background-color: #FAF9F6;
-  border: 1px solid #141311;
-  border-top: 3px solid #141311;
-  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+/* AttendeeTable — Clean scannable table */
+.attendee-table-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 20px -12px rgba(28, 27, 24, 0.08);
 }
 
-.ledger-scroll {
+.attendee-table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.ledger-table thead tr {
-  background-color: #EFECE6;
-  border-bottom: 1px solid #141311;
+.attendee-table thead tr {
+  background-color: #F9F8F6;
+  border-bottom: 1px solid #E6E2DC;
 }
 
-.ledger-table th {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #4A4741;
-  padding: 0.85rem 1.1rem;
+.attendee-table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5C5852;
+  padding: 0.85rem 1.15rem;
   white-space: nowrap;
 }
 
-.ledger-table tbody tr {
-  border-bottom: 1px solid rgba(20, 19, 17, 0.1);
+.attendee-table tbody tr {
+  border-bottom: 1px solid #F2EFEA;
   transition: background-color 0.14s ease;
 }
 
-.ledger-table tbody tr:last-child {
+.attendee-table tbody tr:last-child {
   border-bottom: 0;
 }
 
-.ledger-table tbody tr:hover {
-  background-color: #EFECE6;
+.attendee-table tbody tr:hover {
+  background-color: #FBFBF9;
 }
 
-.ledger-ticket-chip {
+.attendee-ticket-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #1C1B18;
+  background-color: #F2EFEA;
+  border: 1px solid #E3DED6;
+  border-radius: 7px;
   padding: 0.25rem 0.55rem;
-  background-color: #141311;
-  color: #FAF9F6;
-  border-radius: 1px;
   display: inline-block;
 }

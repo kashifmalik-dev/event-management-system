@@ -1,60 +1,58 @@
-/* StatusBadge — Architectural micro-stamp tags */
-.status-stamp {
+/* StatusBadge — Soft pill tags with calm semantic palette */
+.status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 1px;
-  border: 1px solid currentColor;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.25;
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
   white-space: nowrap;
+  border: 1px solid transparent;
 }
 
-.status-stamp-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 0;
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
   background-color: currentColor;
   flex-shrink: 0;
+  opacity: 0.85;
 }
 
-.status-stamp--spruce {
-  color: #174E3C;
-  background-color: rgba(23, 78, 60, 0.08);
-  border-color: rgba(23, 78, 60, 0.45);
+.status-badge--sage {
+  color: #1F6E52;
+  background-color: #EDF6F2;
+  border-color: #CDE6DA;
 }
 
-.status-stamp--ochre {
-  color: #8C5B0B;
-  background-color: rgba(169, 112, 20, 0.1);
-  border-color: rgba(169, 112, 20, 0.45);
+.status-badge--bronze {
+  color: #8F5A12;
+  background-color: #FBF4E6;
+  border-color: #EDD9B3;
 }
 
-.status-stamp--oxblood {
-  color: #8B1E2E;
-  background-color: rgba(139, 30, 46, 0.08);
-  border-color: rgba(139, 30, 46, 0.45);
+.status-badge--wine {
+  color: #9B2C3B;
+  background-color: #FAEEF0;
+  border-color: #EBC9CE;
 }
 
-.status-stamp--vermilion {
-  color: #B52A13;
-  background-color: rgba(217, 56, 30, 0.09);
-  border-color: rgba(217, 56, 30, 0.48);
+.status-badge--terracotta {
+  color: #9C3B26;
+  background-color: #FBF1EE;
+  border-color: #EFCFC7;
 }
 
-.status-stamp--carbon {
-  background-color: #141311;
-  color: #FAF9F6;
-  border-color: #141311;
+.status-badge--charcoal {
+  color: #FFFFFF;
+  background-color: #1C1B18;
+  border-color: #1C1B18;
 }
 
-.status-stamp--neutral {
-  color: #4A4741;
-  background-color: rgba(20, 19, 17, 0.05);
-  border-color: rgba(20, 19, 17, 0.25);
+.status-badge--neutral {
+  color: #5C5852;
+  background-color: #F2EFEA;
+  border-color: #E3DED6;
 }

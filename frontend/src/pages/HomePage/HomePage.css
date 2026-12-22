@@ -1,81 +1,47 @@
-/* HomePage — Split Swiss Broadsheet Hero + Marquee Ticker */
-.editorial-hero {
-  background-color: #141311;
-  color: #FAF9F6;
-  border-bottom: 2px solid #141311;
+/* HomePage — Warm refined split hero + spacious event gallery */
+.home-hero {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E6E2DC;
 }
 
-.editorial-hero-photo {
-  background-size: cover;
-  background-position: center;
-  filter: contrast(1.06) saturate(0.9);
-}
-
-.editorial-vertical-tag {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(250, 249, 246, 0.72);
-}
-
-.editorial-ticker {
-  background-color: #D9381E;
-  color: #FAF9F6;
-  border-top: 1px solid #141311;
-  border-bottom: 1px solid #141311;
+.home-hero-photo {
+  border-radius: 20px;
   overflow: hidden;
-  white-space: nowrap;
+  box-shadow: 0 24px 48px -20px rgba(28, 27, 24, 0.25);
 }
 
-.editorial-ticker-track {
-  display: inline-flex;
-  gap: 2.5rem;
-  padding: 0.55rem 0;
-  animation: ev-marquee 26s linear infinite;
-}
-
-.editorial-ticker:hover .editorial-ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes ev-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.category-index-strip {
+.home-category-strip {
   scrollbar-width: none;
-  border-bottom: 1px solid rgba(20, 19, 17, 0.2);
 }
 
-.category-index-strip::-webkit-scrollbar {
+.home-category-strip::-webkit-scrollbar {
   display: none;
 }
 
-.category-index-tab {
-  position: relative;
+.home-category-pill {
   flex-shrink: 0;
-  padding: 0.7rem 0.95rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background-color: #FFFFFF;
+  color: #5C5852;
+  border: 1px solid #E6E2DC;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-category-pill:hover {
+  border-color: #D5CFC6;
+  color: #1C1B18;
+  background-color: #FBFBF9;
+}
+
+.home-category-pill--active {
+  background-color: #1C1B18;
+  border-color: #1C1B18;
+  color: #FFFFFF;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #4A4741;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.category-index-tab:hover {
-  color: #141311;
-}
-
-.category-index-tab--active {
-  color: #141311;
-  border-bottom-color: #D9381E;
-  font-weight: 700;
 }

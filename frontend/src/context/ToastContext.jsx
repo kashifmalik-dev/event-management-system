@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react';
-import { Check, AlertTriangle, Info, X } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
 
@@ -28,38 +28,29 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
-          const accent = {
-            success: { bar: 'bg-[#174E3C]', icon: Check, tag: 'OK' },
-            error: { bar: 'bg-[#D9381E]', icon: AlertTriangle, tag: 'ERR' },
-            info: { bar: 'bg-[#141311]', icon: Info, tag: 'NOTE' },
+          const config = {
+            success: { Icon: CheckCircle2, iconClass: 'text-[#1F6E52]', borderClass: 'border-[#CCE4D9]' },
+            error: { Icon: AlertCircle, iconClass: 'text-[#9B2C3B]', borderClass: 'border-[#EBC8CE]' },
+            info: { Icon: Info, iconClass: 'text-[#5C5852]', borderClass: 'border-[#E6E2DC]' },
           }[t.type];
-          const Icon = accent.icon;
+          const Icon = config.Icon;
 
           return (
             <div
               key={t.id}
-              className="pointer-events-auto flex items-stretch bg-[#141311] text-[#FAF9F6] border border-[#141311] shadow-[4px_4px_0_#D9381E] overflow-hidden"
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl bg-white border ${config.borderClass} px-4 py-3.5 shadow-[0_10px_30px_-8px_rgba(28,27,24,0.18)] transition-all duration-200`}
             >
-              <div className={`w-10 shrink-0 ${accent.bar} flex flex-col items-center justify-center gap-0.5`}>
-                <Icon className="h-4 w-4 text-[#FAF9F6]" />
-              </div>
-              <div className="flex-1 px-3.5 py-3 flex items-start gap-2.5">
-                <div className="flex-1 min-w-0">
-                  <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#D9381E] block">
-                    {accent.tag} // DISPATCH
-                  </span>
-                  <p className="text-xs font-medium leading-snug text-[#FAF9F6] mt-0.5">{t.message}</p>
-                </div>
-                <button
-                  onClick={() => dismiss(t.id)}
-                  className="text-[#FAF9F6]/45 hover:text-[#D9381E] transition-colors shrink-0"
-                  aria-label="Dismiss notification"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </div>
+              <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${config.iconClass}`} />
+              <p className="text-sm font-medium leading-snug text-[#1C1B18] flex-1">{t.message}</p>
+              <button
+                onClick={() => dismiss(t.id)}
+                className="text-[#8C877E] hover:text-[#1C1B18] transition-colors shrink-0"
+                aria-label="Dismiss notification"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
           );
         })}

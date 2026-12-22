@@ -1,11 +1,8 @@
-/* OrganizerEventManage — Live Gate Operations */
-.gate-ops-header {
-  border-bottom: 2px solid #141311;
-  padding-bottom: 1.25rem;
-}
-
-.gate-ops-filters {
-  background-color: #FAF9F6;
-  border: 1px solid #141311;
-  box-shadow: 4px 4px 0 rgba(20, 19, 17, 0.14);
+/* OrganizerEventManage styles */
+.event-manage-filters {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.03), 0 6px 18px -14px rgba(28, 27, 24, 0.09);
 }

@@ -1,36 +1,22 @@
-/* LoadingSpinner — Rotating architectural diamond */
-.loader-stage {
+/* LoadingSpinner — Smooth minimal ring */
+.loading-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.15rem;
+  gap: 0.85rem;
   padding: 3.5rem 1.5rem;
 }
 
-.loader-frame {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border: 2px solid #141311;
-  animation: ev-square-turn 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.loading-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2.5px solid #E6E2DC;
+  border-top-color: #B84A32;
+  animation: ev-spin 0.75s linear infinite;
 }
 
-.loader-frame::after {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  background-color: #D9381E;
-  animation: ev-square-pulse 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes ev-square-turn {
-  0% { transform: rotate(0deg); }
-  50% { transform: rotate(90deg); }
-  100% { transform: rotate(180deg); }
-}
-
-@keyframes ev-square-pulse {
-  0%, 100% { transform: scale(0.75); }
-  50% { transform: scale(1.1); }
+@keyframes ev-spin {
+  to { transform: rotate(360deg); }
 }

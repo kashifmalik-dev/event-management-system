@@ -2,25 +2,23 @@ import './StatCard.css';
 
 export default function StatCard({ label, value, subtitle, icon: Icon, accent = 'slate' }) {
   return (
-    <div className={`stat-index-tile stat-index-tile--${accent}`}>
-      <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#141311]/12">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4741]">
-          {label}
-        </p>
+    <div className="stat-card">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-[#5C5852]">{label}</p>
+          <p className="font-display text-3xl font-bold text-[#1C1B18] mt-1.5 leading-tight tabular-nums">
+            {value}
+          </p>
+          {subtitle && (
+            <p className="text-xs text-[#8C877E] mt-1.5 truncate">{subtitle}</p>
+          )}
+        </div>
         {Icon && (
-          <div className="stat-index-icon shrink-0">
-            <Icon className="h-3.5 w-3.5" />
+          <div className={`stat-card-icon stat-card-icon--${accent}`}>
+            <Icon className="h-[18px] w-[18px]" />
           </div>
         )}
       </div>
-
-      <p className="stat-index-value mt-4">{value}</p>
-
-      {subtitle && (
-        <p className="font-mono text-[10px] text-[#78736A] mt-2.5 leading-snug tracking-wide">
-          {subtitle}
-        </p>
-      )}
     </div>
   );
 }

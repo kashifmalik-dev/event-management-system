@@ -1,87 +1,44 @@
-/* TicketModal — Authentic Archival Boarding Pass */
-.boarding-pass {
-  background-color: #FAF9F6;
-  border: 2px solid #141311;
-  box-shadow: 6px 6px 0 #141311;
-  position: relative;
+/* TicketModal — Warm refined physical ticket pass */
+.ticket-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 10px 32px -14px rgba(28, 27, 24, 0.16);
 }
 
-.boarding-pass-stub {
+.ticket-tear-divider {
   position: relative;
-  border-top: 2px dashed #141311;
-  background-color: #141311;
-  color: #FAF9F6;
+  border-top: 1.5px dashed #D5CFC6;
 }
 
-.boarding-pass-stub::before,
-.boarding-pass-stub::after {
+.ticket-tear-divider::before,
+.ticket-tear-divider::after {
   content: '';
   position: absolute;
-  top: -11px;
+  top: -10px;
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background-color: #FAF9F6;
-  border: 2px solid #141311;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
 }
 
-.boarding-pass-stub::before {
-  left: -12px;
+.ticket-tear-divider::before {
+  left: -11px;
 }
 
-.boarding-pass-stub::after {
-  right: -12px;
+.ticket-tear-divider::after {
+  right: -11px;
 }
 
-.boarding-pass-id {
+.ticket-code-panel {
+  background-color: #F9F8F6;
+  border: 1px solid #E6E2DC;
+  border-radius: 12px;
+}
+
+.ticket-code-text {
   font-family: var(--font-mono);
-  letter-spacing: 0.18em;
-  border: 1px solid #D9381E;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(217, 56, 30, 0.1),
-    rgba(217, 56, 30, 0.1) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-}
-
-/* Pure CSS decorative serial barcode (not a QR code!) */
-.boarding-pass-barcode {
-  height: 30px;
-  width: 100%;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(250, 249, 246, 0.85) 0px,
-    rgba(250, 249, 246, 0.85) 2px,
-    transparent 2px,
-    transparent 5px,
-    rgba(250, 249, 246, 0.85) 5px,
-    rgba(250, 249, 246, 0.85) 6px,
-    transparent 6px,
-    transparent 9px,
-    rgba(250, 249, 246, 0.85) 9px,
-    rgba(250, 249, 246, 0.85) 13px,
-    transparent 13px,
-    transparent 16px,
-    rgba(250, 249, 246, 0.85) 16px,
-    rgba(250, 249, 246, 0.85) 17px,
-    transparent 17px,
-    transparent 21px
-  );
-  opacity: 0.72;
-}
-
-.boarding-verified-stamp {
-  border: 2px solid #4ADE80;
-  color: #4ADE80;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  transform: rotate(-6deg);
-  display: inline-block;
+  letter-spacing: 0.12em;
 }
